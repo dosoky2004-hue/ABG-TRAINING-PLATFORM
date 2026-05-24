@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ABG Interactive Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ RESET & ROOT ═══ */
+:root{
+  /* ── Deep aurora palette ── */
+  --bg:#0d0f1a;
+  --bg2:#13162a;
+  --bg3:#191d35;
+  --surface:rgba(255,255,255,.07);
+  --surface2:rgba(255,255,255,.11);
+  --surface3:rgba(255,255,255,.15);
+  --glass:rgba(20,24,50,.7);
+
+  --cyan:#22d3ee;
+  --cyan2:#06b6d4;
+  --cyan3:rgba(34,211,238,.15);
+  --violet:#c4b5fd;
+  --violet2:#a78bfa;
+  --violet3:rgba(196,181,253,.12);
+  --rose:#fda4af;
+  --rose2:rgba(253,164,175,.15);
+  --amber:#fcd34d;
+  --amber2:rgba(252,211,77,.15);
+  --emerald:#6ee7b7;
+  --emerald2:rgba(110,231,183,.15);
+  --blue:#93c5fd;
+  --blue2:rgba(147,197,253,.15);
+
+  /* ── TEXT COLOURS — bright on dark ── */
+  --txt:#f0f2ff;
+  --txt2:#dde0f5;
+  --muted:#b8c0e0;
+  --muted2:#8f9bbf;
+  --border:rgba(196,181,253,.2);
+  --border2:rgba(196,181,253,.35);
+  --border3:rgba(34,211,238,.3);
+
+  --navy:#1e1b4b;
+  --navy2:#312e81;
+
+  --fh:'DM Serif Display',Georgia,serif;
+  --fb:'DM Sans',sans-serif;
+  --fm:'Space Mono',monospace;
+  --sh:0 4px 24px rgba(0,0,0,.4),0 1px 4px rgba(0,0,0,.3);
+  --sh2:0 8px 40px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:#f0f2ff;font-family:var(--fb);
+  overflow-x:hidden;min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%,rgba(124,58,237,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 20%,rgba(6,182,212,.18) 0%,transparent 50%),
+    radial-gradient(ellipse 60% 70% at 50% 100%,rgba(52,211,153,.12) 0%,transparent 55%);
+  background-attachment:fixed;
+}
+
+/* ═══ TOP BANNER ═══ */
+.inst-banner{
+  background:linear-gradient(135deg,#0a0c1a 0%,#0d1033 35%,#130d2e 65%,#0a1228 100%);
+  border-bottom:1px solid rgba(167,139,250,.3);
+  box-shadow:0 4px 32px rgba(0,0,0,.5);
+  position:relative;overflow:hidden;
+}
+.inst-banner::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 50% 150% at 0% 50%,rgba(124,58,237,.18),transparent),
+    radial-gradient(ellipse 40% 150% at 100% 50%,rgba(6,182,212,.14),transparent);
+}
+.banner-inner{
+  max-width:1200px;margin:0 auto;padding:.9rem 1.5rem;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem;
+}
+.banner-logo img{width:80px;height:80px;object-fit:contain}
+.banner-center{}
+.banner-title{font-family:var(--fh);font-size:clamp(1.1rem,2.5vw,1.55rem);color:#f0f2ff;line-height:1.2;margin-bottom:.18rem}
+.banner-title em{font-style:normal;color:var(--cyan)}
+.banner-college{font-size:.78rem;font-weight:600;color:#b8c0e0;letter-spacing:.02em}
+.banner-dept-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.35rem}
+.dept-pill{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.18rem .6rem;border-radius:20px;white-space:nowrap;
+  background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.banner-faculty{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:12px;padding:.8rem 1.1rem;text-align:center;
+  box-shadow:var(--sh);backdrop-filter:blur(8px);
+}
+.fac-label{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(220,225,255,.75);margin-bottom:.65rem}
+/* Avatar circles */
+
+
+
+
+
+
+/* Divider between avatars */
+
+/* Names section */
+.fac-persons{display:flex;flex-direction:column;gap:.45rem}
+.fac-person{text-align:center}
+.fac-name{font-family:var(--fh);font-size:.88rem;color:#fff;line-height:1.2;
+  font-weight:400;letter-spacing:.01em}
+.fac-name strong{font-weight:700}
+.fac-role{font-size:.65rem;color:rgba(255,255,255,.65);font-style:italic}
+@media(max-width:700px){
+  .banner-inner{grid-template-columns:auto 1fr;gap:1rem}
+  .banner-faculty{display:none}
+}
+@media(max-width:480px){.banner-logo img{width:60px;height:60px}}
+
+/* ═══ NAV TABS ═══ */
+.nav-tabs{
+  background:rgba(13,15,26,.92);
+  border-bottom:1px solid rgba(167,139,250,.22);
+  position:sticky;top:0;z-index:500;
+  box-shadow:0 4px 24px rgba(0,0,0,.4);
+  backdrop-filter:blur(20px);
+}
+.nav-tabs-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:auto auto;
+}
+.nav-tab{
+  padding:.58rem .5rem;font-size:.72rem;font-weight:600;
+  letter-spacing:.02em;color:#9ca8d4;cursor:pointer;border:none;background:none;
+  border-bottom:3px solid transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:var(--fb);text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:.28rem;
+}
+.nav-tab:hover{color:var(--violet);background:var(--violet3)}
+.nav-tab.active{color:var(--cyan);border-bottom-color:var(--cyan);background:rgba(34,211,238,.07)}
+@media(max-width:700px){
+  .nav-tabs-inner{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:480px){
+  .nav-tabs-inner{grid-template-columns:repeat(3,1fr)}
+  .nav-tab{font-size:.66rem;padding:.5rem .3rem}
+}
+
+/* ═══ PAGES ═══ */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.page-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.25rem 3rem}
+
+/* ═══ PAGE HEADERS ═══ */
+.pg-header{margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.pg-tag{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--violet);margin-bottom:.35rem;display:block}
+.pg-title{font-family:var(--fh);font-size:clamp(1.6rem,4vw,2.4rem);
+  color:#f0f2ff;line-height:1.1;margin-bottom:.5rem;
+  background:linear-gradient(135deg,var(--txt) 30%,var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.pg-sub{color:#b8c0e0;font-size:.95rem;line-height:1.65;max-width:680px}
+
+/* ═══ CARDS ═══ */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:1.5rem;box-shadow:var(--sh);transition:all .22s;backdrop-filter:blur(12px)}
+.card:hover{box-shadow:var(--sh2);border-color:var(--border2);transform:translateY(-3px);background:var(--surface2)}
+.card-accent-teal{border-top:4px solid var(--teal2)}
+.card-accent-red{border-top:4px solid var(--red)}
+.card-accent-amber{border-top:4px solid var(--amber)}
+.card-accent-blue{border-top:4px solid var(--blu)}
+.card h3{font-family:var(--fh);font-size:1.05rem;color:#f0f2ff;margin-bottom:.55rem}
+.card p,.card li{font-size:.9rem;color:#b8c0e0;line-height:1.7}
+.card ul{padding-left:1.1rem}
+.card li{margin-bottom:.22rem;color:#c8cfea}
+
+/* ═══ BADGES ═══ */
+.badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.07em;
+  padding:.2rem .65rem;border-radius:20px;margin-bottom:.6rem;text-transform:uppercase}
+.b-teal{background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.b-red{background:var(--red-lt);color:var(--red);border:1px solid #fca5a5}
+.b-amber{background:var(--amber2);color:var(--amber);border:1px solid #fcd34d}
+.b-blue{background:var(--blu-lt);color:var(--blu);border:1px solid #93c5fd}
+.b-green{background:var(--grn-lt);color:var(--grn);border:1px solid #6ee7b7}
+
+/* ═══ REFERENCE STRIP ═══ */
+.ref-strip{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  border-radius:12px;padding:1rem 1.5rem;margin-bottom:2rem;
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;
+  box-shadow:var(--sh);
+}
+.ref-item{display:flex;align-items:center;gap:.55rem}
+.ref-lbl{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ref-val{font-family:var(--fm);font-size:.85rem;color:#fff;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);padding:.18rem .55rem;border-radius:5px;white-space:nowrap}
+
+/* ═══ DATA TABLE ═══ */
+.dt-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);box-shadow:var(--sh)}
+.dt{width:100%;border-collapse:collapse;font-size:.88rem}
+.dt th{background:var(--navy);color:#fff;font-weight:600;padding:.75rem 1rem;
+  text-align:left;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.dt td{padding:.75rem 1rem;border-bottom:1px solid var(--border);color:#0f1b3d;background:#e4eaf8}
+.dt tr:last-child td{border-bottom:none}
+.dt tr:hover td{background:rgba(34,211,238,.12)}
+.vup{color:var(--rose);font-family:var(--fm);font-weight:700}
+.vdn{color:var(--blue);font-family:var(--fm);font-weight:700}
+.vnm{color:var(--emerald);font-family:var(--fm);font-weight:700}
+
+/* ═══ FORMULA BOX ═══ */
+.fml{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:10px;
+  padding:1.1rem 1.5rem;font-family:var(--fm);text-align:center;
+  font-size:1rem;color:#7dd3fc;margin:1rem 0;box-shadow:var(--sh)}
+
+/* ═══ TIMELINE ═══ */
+.tl{position:relative;padding-left:0}
+.tl::before{content:'';position:absolute;left:27px;top:8px;bottom:8px;
+  width:2px;background:linear-gradient(to bottom,var(--teal2),rgba(34,211,238,.3))}
+.tl-item{display:flex;gap:1.25rem;padding-bottom:2rem}
+.tl-dot{flex-shrink:0;width:54px;height:54px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fm);font-size:1rem;font-weight:700;
+  background:var(--navy);color:#fff;z-index:1;position:relative;
+  box-shadow:0 0 0 4px rgba(34,211,238,.12),var(--sh)}
+.tl-body{padding-top:.6rem;flex:1}
+.tl-body h3{font-family:var(--fh);font-size:1.05rem;color:#f0f2ff;margin-bottom:.25rem}
+.tl-chip{display:inline-block;font-family:var(--fm);font-size:.68rem;color:var(--cyan);
+  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);
+  padding:.15rem .5rem;border-radius:4px;margin-bottom:.4rem}
+.tl-body p{color:#c8cfea;font-size:.88rem;line-height:1.65}
+
+/* ═══ TIC-TAC-TOE TABLE ═══ */
+.ttt-nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.ttt-btn{padding:.35rem .85rem;border-radius:6px;border:1.5px solid var(--border2);
+  background:#162040;color:#c8d0f0;cursor:pointer;font-size:.75rem;
+  font-weight:600;transition:all .18s;font-family:var(--fb)}
+.ttt-btn:hover,.ttt-btn.on{background:rgba(34,211,238,.12);color:var(--cyan);border-color:var(--cyan)}
+.sc-title{font-family:var(--fh);font-size:1.05rem;color:#f0f2ff;margin-bottom:.2rem}
+.sc-desc{color:#b8c0e0;font-size:.87rem;line-height:1.5;margin-bottom:.85rem}
+.ttt-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);box-shadow:var(--sh)}
+.ttt{border-collapse:collapse;width:100%;min-width:380px}
+.ttt th,.ttt td{border:1px solid var(--border);padding:.85rem;text-align:center}
+.ttt th{background:var(--navy);color:#fff;font-weight:600;font-size:.78rem;
+  letter-spacing:.05em;text-transform:uppercase}
+.ttt .rl{font-family:var(--fm);font-weight:700;font-size:.82rem;background:var(--bg2);
+  color:#f0f2ff;text-align:left;white-space:nowrap}
+.tc{font-family:var(--fm);font-size:.82rem;color:#0f1b3d;background:#e4eaf8}
+.tc.hl{background:#bbf7d0;color:#065f46;font-weight:700;border-color:#34d399!important}
+.TC_PLACEHOLDER{background:#d1fae5;color:var(--grn);font-weight:700;border-color:#6ee7b7!important}
+.tc.hl-r{background:var(--red-lt);color:var(--red);font-weight:700;border-color:#fca5a5!important}
+.tc.hl-b{background:var(--blu-lt);color:var(--blu);font-weight:700;border-color:#93c5fd!important}
+
+/* ═══ CALC ═══ */
+.calc-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:1.75rem;box-shadow:var(--sh);backdrop-filter:blur(12px)}
+.calc-box h3{font-family:var(--fh);font-size:1.05rem;color:#f0f2ff;margin-bottom:1rem}
+.calc-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin-bottom:1.25rem}
+.cf{flex:1;min-width:130px}
+.cf label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#b8c0e0;margin-bottom:.4rem}
+.cf input{width:100%;border:1.5px solid var(--border2);border-radius:7px;
+  padding:.6rem .85rem;color:#f0f2ff;font-family:var(--fm);font-size:.95rem;
+  outline:none;transition:all .18s;background:#1a2d5a;color:#e8edf8}
+.cf input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+.c-res{background:var(--surface2);border:1px solid var(--border);border-radius:9px;
+  padding:1.1rem;text-align:center}
+.c-val{font-family:var(--fm);font-size:2.4rem;font-weight:700;color:#f0f2ff}
+.c-lbl{color:#b8c0e0;font-size:.82rem;margin-top:.2rem}
+.c-interp{font-size:.88rem;font-weight:700;margin-top:.45rem;
+  padding:.35rem 1rem;border-radius:6px;display:inline-block}
+
+/* ═══ BE SCALE ═══ */
+.be-scale{position:relative;height:52px;
+  background:linear-gradient(90deg,#fca5a5 0%,#ffffff 50%,#6ee7b7 100%);
+  border-radius:8px;margin:1.25rem 0;border:2px solid #e2e8f0;overflow:visible;
+  box-shadow:0 2px 12px rgba(0,0,0,.15)}
+.be-nz{position:absolute;left:45%;width:10%;top:0;bottom:0;
+  background:rgba(52,211,153,.25);border:2px solid #10b981;border-radius:3px}
+.be-mk{position:absolute;top:-8px;transform:translateX(-50%);
+  width:4px;height:68px;border-radius:2px;transition:left .35s ease}
+.be-lbs{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:#1e3a5f;font-family:var(--fm)}
+
+/* ═══ QUIZ ═══ */
+.qbox{background:linear-gradient(135deg,var(--violet3),var(--cyan3));border:1px solid var(--border2);border-radius:14px;
+  padding:1.75rem;margin-top:1.75rem;box-shadow:var(--sh)}
+.q-tag{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:.85rem;display:block}
+.q-txt{font-size:.97rem;font-weight:600;margin-bottom:1rem;line-height:1.6;color:#f0f2ff}
+.q-opts{display:flex;flex-direction:column;gap:.5rem}
+.q-opt{padding:.68rem 1rem;border-radius:7px;cursor:pointer;
+  border:1px solid var(--border);background:#162040;
+  font-size:.88rem;color:#dde0f5;transition:all .18s;text-align:left;font-family:var(--fb)}
+.q-opt:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.12)}
+.q-opt.ok{border-color:var(--grn);background:var(--grn-lt);color:var(--grn);font-weight:600}
+.q-opt.no{border-color:var(--red);background:var(--red-lt);color:var(--red)}
+.q-fb{margin-top:.85rem;padding:.7rem .95rem;border-radius:7px;
+  font-size:.87rem;line-height:1.55;display:none}
+.q-fb.show{display:block}
+.q-fb.cfb{background:var(--grn-lt);border:1px solid #6ee7b7;color:var(--grn)}
+.q-fb.wfb{background:var(--red-lt);border:1px solid #fca5a5;color:var(--red)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+.q-sc{font-family:var(--fm);font-size:.8rem;color:var(--cyan);
+  background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);
+  padding:.2rem .65rem;border-radius:4px}
+.q-pg{font-family:var(--fm);font-size:.78rem;color:#b8c0e0}
+
+/* ═══ PRACTICE CASES ═══ */
+.practice-list{display:flex;flex-direction:column;gap:1.25rem}
+
+/* ═══ GAME ═══ */
+.game-start-wrap{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:60vh;text-align:center;padding:3rem 1rem;
+}
+.game-start-icon{font-size:5rem;margin-bottom:1.25rem;line-height:1}
+.game-start-wrap h2{font-family:var(--fh);font-size:2rem;color:#f0f2ff;margin-bottom:.75rem}
+.game-start-wrap p{color:#b8c0e0;max-width:500px;margin:0 auto 2rem;line-height:1.7;font-size:.95rem}
+.game-play-wrap{display:none}
+.game-play-wrap.visible{display:block}
+.game-start-wrap.hidden{display:none}
+
+/* game header */
+.g-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  background:linear-gradient(135deg,rgba(22,32,64,.9),rgba(20,28,55,.9));border:1px solid var(--border);border-radius:12px;padding:1rem 1.5rem;
+  margin-bottom:1.25rem;box-shadow:var(--sh)}
+.g-hd-title{font-family:var(--fh);font-size:1.3rem;color:#f0f2ff}
+.g-stats{display:flex;gap:.75rem;flex-wrap:wrap}
+.stat-chip{display:flex;flex-direction:column;align-items:center;
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:.4rem .9rem;min-width:62px}
+.stat-val{font-family:var(--fm);font-size:1rem;font-weight:700;color:#f0f2ff}
+.stat-lbl{font-size:.6rem;color:#b8c0e0;text-transform:uppercase;letter-spacing:.06em}
+
+/* timer bar */
+.tb-wrap{height:5px;background:var(--border);border-radius:3px;margin-bottom:1.25rem;overflow:hidden}
+.tb{height:100%;background:linear-gradient(90deg,var(--teal2),var(--blu));
+  border-radius:3px;transition:width 1s linear}
+
+/* case card */
+.g-case-card{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(6,182,212,.12));border:1px solid var(--border2);border-radius:12px;
+  padding:1.25rem;margin-bottom:1.25rem;box-shadow:var(--sh)}
+.g-case-lbl{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:.45rem}
+.g-case-scen{font-size:.93rem;color:#f0f2ff;line-height:1.6;margin-bottom:.75rem;font-weight:500}
+.g-vals{display:flex;gap:.65rem;flex-wrap:wrap}
+.cv-chip{display:flex;flex-direction:column;align-items:center;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:8px;padding:.5rem .9rem;min-width:70px}
+.cv-n{font-size:.65rem;color:#b8c0e0;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.cv-v{font-family:var(--fm);font-size:1.1rem;font-weight:700;color:#f0f2ff}
+.cv-u{font-size:.62rem;color:#9ca8d4}
+
+/* game grid */
+.step-lbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#f0f2ff;margin-bottom:.65rem;padding:.45rem .85rem;
+  background:var(--bg2);border-radius:6px;border-left:3px solid var(--teal2);
+  display:inline-block}
+.gg-wrap{overflow-x:auto;margin-bottom:1.25rem;border-radius:10px;border:1px solid var(--border);box-shadow:var(--sh)}
+.gg{border-collapse:collapse;width:100%;min-width:400px}
+.gg th{background:var(--navy);color:#fff;font-weight:600;padding:.65rem .5rem;
+  text-align:center;border:1px solid rgba(255,255,255,.1);
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;line-height:1.3}
+.gg .rl{font-weight:700;font-family:var(--fm);font-size:.82rem;
+  padding:.7rem .9rem;border:1px solid var(--border);
+  background:var(--bg2);color:#f0f2ff;white-space:nowrap;text-align:left}
+.gc{border:1px solid var(--border);padding:.75rem .5rem;text-align:center;
+  cursor:pointer;transition:all .18s;color:#c8d0f0;font-size:.82rem;background:#162040}
+.gc:hover{background:rgba(34,211,238,.12);border-color:var(--cyan);color:var(--cyan)}
+.gc.sel{background:rgba(34,211,238,.12);border-color:var(--cyan);color:var(--cyan);font-weight:700}
+.gc.ok-c{background:var(--grn-lt);border-color:var(--grn);color:var(--grn);font-weight:700}
+.gc.no-c{background:var(--red-lt);border-color:var(--red);color:var(--red);font-weight:700}
+.gc.mis{background:var(--amber2);border-color:var(--amber);color:var(--amber);font-weight:700;border-style:dashed}
+
+/* diag buttons */
+.diag-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.65rem}
+.db{padding:.5rem 1rem;border-radius:7px;border:1.5px solid var(--border);
+  background:#162040;color:#c8d0f0;cursor:pointer;font-size:.84rem;
+  font-weight:600;transition:all .18s;font-family:var(--fb)}
+.db:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.12)}
+.db.on{background:rgba(34,211,238,.12);border-color:var(--cyan);color:var(--cyan)}
+.db.ok-d{background:var(--grn-lt);border-color:var(--grn);color:var(--grn)}
+.db.no-d{background:var(--red-lt);border-color:var(--red);color:var(--red)}
+
+/* game feedback */
+.g-fb{border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem;display:none;
+  font-size:.88rem;line-height:1.6}
+.g-fb.show{display:block}
+.g-fb.cfb{background:var(--grn-lt);border:1px solid #6ee7b7}
+.g-fb.wfb{background:var(--red-lt);border:1px solid #fca5a5}
+.g-fb.warnfb{background:var(--amber2);border:1px solid #fcd34d;color:var(--amber)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.68rem 1.5rem;
+  border-radius:8px;font-weight:700;font-size:.88rem;cursor:pointer;border:none;
+  text-decoration:none;transition:all .2s;font-family:var(--fb);letter-spacing:.02em}
+.btn-primary{background:var(--teal2);color:#fff;box-shadow:0 4px 14px rgba(6,182,212,.35)}
+.btn-primary:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 6px 20px rgba(6,182,212,.4)}
+.btn-ghost{background:transparent;color:var(--cyan);border:1.5px solid rgba(34,211,238,.3)}
+.btn-ghost:hover{background:rgba(34,211,238,.12);transform:translateY(-1px)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2);transform:translateY(-1px)}
+.g-act{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:1.25rem}
+
+/* results modal */
+.results-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.results-modal{background:#0d1535;border-radius:16px;padding:2.5rem;max-width:480px;
+  width:100%;text-align:center;box-shadow:var(--sh2)}
+.results-modal h2{font-family:var(--fh);font-size:2rem;color:#f0f2ff;margin-bottom:.4rem}
+.result-score{font-family:var(--fm);font-size:4rem;font-weight:700;color:var(--teal2);margin:.85rem 0}
+.result-lbl{color:#b8c0e0;font-size:.95rem;margin-bottom:1.5rem}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.75rem}
+.res-st{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem}
+.res-sv{font-family:var(--fm);font-size:1.35rem;font-weight:700;color:#f0f2ff}
+.res-sl{font-size:.7rem;color:#b8c0e0;text-transform:uppercase;letter-spacing:.06em}
+.hidden{display:none!important}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:640px){
+  .page-wrap{padding:1.25rem .85rem 2.5rem}
+  .g-hd{padding:.75rem 1rem}
+  .ref-strip{gap:1rem;padding:.85rem 1rem}
+}
+
+/* ─── ABG CASES PAGE ─── */
+.case-block{background:#0f1e3d;border:1px solid rgba(167,139,250,.2);border-radius:var(--r2);
+  overflow:hidden;box-shadow:var(--sh);margin-bottom:2rem;transition:box-shadow .2s}
+.case-block:hover{box-shadow:var(--sh2)}
+.case-header{
+  background:linear-gradient(135deg,rgba(124,58,237,.4),rgba(6,182,212,.3));
+  padding:1rem 1.5rem;display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:.5rem;border-bottom:1px solid var(--border);
+}
+.case-num{font-family:var(--fm);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(230,235,255,.85)}
+.case-diag-badge{
+  font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  padding:.2rem .65rem;border-radius:20px;
+  background:rgba(255,255,255,.15);color:#e0e7ff;border:1px solid rgba(255,255,255,.25);
+}
+.case-body{padding:1.25rem 1.5rem;background:transparent}
+.case-hist-label{font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd;margin-bottom:.35rem;display:block}
+.case-hist{font-size:.92rem;color:#c5c9e6;line-height:1.65;margin-bottom:1rem}
+.case-exam{font-size:.87rem;color:#b8c0e0;line-height:1.6;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--c-violet-lt),var(--c-cyan-lt));
+  border-radius:8px;padding:.65rem .9rem;border-left:3px solid rgba(167,139,250,.15)}
+
+.abg-table-wrap{overflow-x:auto;margin-bottom:1.25rem;border-radius:var(--r);border:1px solid rgba(167,139,250,.2)}
+.abg-table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:320px}
+.abg-table th{background:linear-gradient(135deg,#1e1b4b,#4338ca);color:#fff;font-weight:700;padding:.6rem .9rem;text-align:left;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase}
+.abg-table td{padding:.6rem .9rem;border-bottom:1px solid rgba(167,139,250,.15);background:#162040;font-family:var(--fm);font-size:.82rem;color:#dde0f5}
+.abg-table tr:last-child td{border-bottom:none}
+.abg-table tr:hover td{background:var(--c-violet-lt)}
+.abg-table td:first-child{font-weight:700;font-family:var(--ff);color:#c5c9e6;font-size:.84rem;font-family:var(--ff)}
+.abg-val-hi{color:rgba(251,113,133,.15);font-weight:700}
+.abg-val-lo{color:#93c5fd;font-weight:700}
+.abg-val-ok{color:rgba(52,211,153,.15);font-weight:700}
+
+/* Question area */
+.case-q-wrap{margin-top:.5rem}
+.case-q-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#fcd34d;margin-bottom:.75rem;display:block;
+  background:var(--c-amber-lt);border:1px solid var(--c-amber-mid);
+  padding:.3rem .75rem;border-radius:6px;display:inline-block}
+.case-opts{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.85rem}
+.case-opt{
+  padding:.62rem 1rem;border-radius:8px;cursor:pointer;
+  border:1px solid rgba(167,139,250,.25);background:#162040;
+  font-size:.87rem;color:#c8d0f0;cursor:pointer;font-family:var(--fb);transition:all .2s}/*FIXEND*/
+.XFix{color:#b8c0e0;transition:all .18s;
+  text-align:left;font-family:var(--ff);font-weight:500;
+}
+.case-opt:hover{border-color:rgba(167,139,250,.15);color:#c4b5fd;background:var(--c-violet-lt);transform:translateX(4px)}
+.case-opt.correct{border-color:rgba(52,211,153,.15);background:var(--c-emerald-lt);color:#6ee7b7;font-weight:700}
+.case-opt.wrong{border-color:rgba(251,113,133,.15);background:var(--c-rose-lt);color:#fda4af}
+.case-feedback{
+  border-radius:9px;padding:.85rem 1.1rem;font-size:.87rem;line-height:1.6;
+  display:none;margin-bottom:.75rem;
+}
+.case-feedback.show{display:block}
+.case-feedback.ok-fb{background:rgba(52,211,153,.12);border:2px solid rgba(52,211,153,.35);color:#6ee7b7}
+.case-feedback.no-fb{background:rgba(239,68,68,.12);border:2px solid rgba(239,68,68,.35);color:#fca5a5}
+.reveal-btn{
+  font-size:.78rem;font-weight:700;color:#c4b5fd;border:1.5px solid var(--c-violet-mid);
+  background:var(--c-violet-lt);padding:.38rem .9rem;border-radius:6px;cursor:pointer;
+  transition:all .18s;font-family:var(--ff);
+}
+.reveal-btn:hover{background:#c4b5fd;color:#fff}
+.full-interp{
+  display:none;margin-top:.85rem;
+  background:linear-gradient(135deg,var(--c-violet-lt),var(--c-cyan-lt));
+  border:1px solid var(--c-violet-mid);border-radius:9px;padding:1rem 1.25rem;
+  font-size:.87rem;color:#c5c9e6;line-height:1.65;
+}
+.full-interp.show{display:block}
+.full-interp strong{color:#c4b5fd}
+
+/* Score tracker */
+.cases-score-bar{
+  background:linear-gradient(135deg,#1e1b4b,#312e81);
+  border-radius:var(--r2);padding:1rem 1.5rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  box-shadow:var(--sh2);position:sticky;top:52px;z-index:100;
+}
+.score-title{font-size:.8rem;font-weight:700;color:rgba(220,230,255,.95);letter-spacing:.06em;text-transform:uppercase}
+.score-val{font-family:var(--fm);font-size:1.5rem;font-weight:700;color:#22d3ee}
+.score-prog-wrap{flex:1;min-width:180px;height:8px;background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.score-prog{height:100%;background:linear-gradient(90deg,rgba(52,211,153,.15),rgba(34,211,238,.15));border-radius:4px;transition:width .4s ease}
+
+
+@media(max-width:700px){
+  div[style*="grid-template-columns:repeat(3,1fr)"]{
+    grid-template-columns:1fr 1fr!important;
+  }
+}
+@media(max-width:480px){
+  div[style*="grid-template-columns:repeat(3,1fr)"]{
+    grid-template-columns:1fr!important;
+  }
+}
+
+/* ── HOME CARDS GRID ── */
+.home-cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+  margin-bottom:2rem;
+}
+@media(max-width:700px){.home-cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.home-cards-grid{grid-template-columns:1fr}}
+
+.hcard{
+  border-radius:14px;padding:1.5rem 1.25rem;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  display:flex;flex-direction:column;gap:.45rem;
+  position:relative;overflow:hidden;
+}
+.hcard::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.hbadge{
+  font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.18rem .6rem;border-radius:20px;display:inline-block;align-self:flex-start;
+}
+.hcard-icon{font-size:1.75rem;line-height:1;margin:.1rem 0}
+.hcard-title{font-size:1.05rem;font-weight:800;color:#f0f2ff;letter-spacing:-.01em}
+.hcard-desc{font-size:.83rem;line-height:1.6;color:rgba(220,225,255,.85)}
+
+/* Teal */
+.hcard-teal{background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(34,211,238,.08));border:1px solid rgba(34,211,238,.25)}
+.hcard-teal::before{background:linear-gradient(90deg,#0891b2,#22d3ee)}
+.hcard-teal .hbadge{background:rgba(34,211,238,.2);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+/* Blue */
+.hcard-blue{background:linear-gradient(135deg,rgba(96,165,250,.14),rgba(59,130,246,.08));border:1px solid rgba(96,165,250,.25)}
+.hcard-blue::before{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+.hcard-blue .hbadge{background:rgba(96,165,250,.2);color:var(--blue);border:1px solid rgba(96,165,250,.3)}
+/* Violet */
+.hcard-violet{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(124,58,237,.08));border:1px solid rgba(167,139,250,.28)}
+.hcard-violet::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.hcard-violet .hbadge{background:rgba(167,139,250,.2);color:var(--violet);border:1px solid rgba(167,139,250,.3)}
+/* Amber */
+.hcard-amber{background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(245,158,11,.08));border:1px solid rgba(251,191,36,.25)}
+.hcard-amber::before{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.hcard-amber .hbadge{background:rgba(251,191,36,.2);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+/* Emerald */
+.hcard-emerald{background:linear-gradient(135deg,rgba(52,211,153,.14),rgba(16,185,129,.08));border:1px solid rgba(52,211,153,.25)}
+.hcard-emerald::before{background:linear-gradient(90deg,#059669,#34d399)}
+.hcard-emerald .hbadge{background:rgba(52,211,153,.2);color:var(--emerald);border:1px solid rgba(52,211,153,.3)}
+/* Dark */
+.hcard-dark{background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(167,139,250,.1));border:1px solid rgba(99,102,241,.28)}
+.hcard-dark::before{background:linear-gradient(90deg,#1e1b4b,#4338ca)}
+.hcard-dark .hbadge{background:rgba(99,102,241,.2);color:#818cf8;border:1px solid rgba(99,102,241,.3)}
+
+
+/* ═══════════════════════════════════════════
+   3D BUTTONS — applied to ALL clickable elements
+   ═══════════════════════════════════════════ */
+
+/* PRIMARY btn (.btn-p) */
+.btn-p{
+  background:linear-gradient(180deg,#9d77ff 0%,#7c3aed 45%,#5b21b6 100%);
+  color:#fff;
+  box-shadow:0 6px 0 #3b0764, 0 8px 16px rgba(124,58,237,.45);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border:none;border-radius:10px;font-weight:700;
+}
+.btn-p:hover{
+  background:linear-gradient(180deg,#b08fff 0%,#8b5cf6 45%,#6d28d9 100%);
+  box-shadow:0 8px 0 #3b0764, 0 10px 20px rgba(124,58,237,.5);
+  transform:translateY(-2px);
+}
+.btn-p:active{
+  box-shadow:0 2px 0 #3b0764, 0 4px 8px rgba(124,58,237,.4);
+  transform:translateY(4px);
+}
+
+/* CYAN btn (.btn-c) */
+.btn-c{
+  background:linear-gradient(180deg,#38e8ff 0%,#06b6d4 45%,#0e7490 100%);
+  color:#fff;
+  box-shadow:0 6px 0 #164e63, 0 8px 16px rgba(6,182,212,.45);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border:none;border-radius:10px;font-weight:700;
+}
+.btn-c:hover{
+  box-shadow:0 8px 0 #164e63, 0 10px 20px rgba(6,182,212,.5);
+  transform:translateY(-2px);
+}
+.btn-c:active{
+  box-shadow:0 2px 0 #164e63, 0 4px 8px rgba(6,182,212,.4);
+  transform:translateY(4px);
+}
+
+/* GHOST btn (.btn-g) */
+.btn-g{
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.06) 100%);
+  color:#c4b5fd;
+  border:1.5px solid rgba(196,181,253,.45);
+  box-shadow:0 4px 0 rgba(124,58,237,.3), 0 6px 12px rgba(0,0,0,.25);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border-radius:10px;font-weight:600;
+}
+.btn-g:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.18) 0%,rgba(196,181,253,.1) 100%);
+  box-shadow:0 6px 0 rgba(124,58,237,.35), 0 8px 14px rgba(0,0,0,.3);
+  transform:translateY(-2px);color:#e9d5ff;
+}
+.btn-g:active{
+  box-shadow:0 1px 0 rgba(124,58,237,.3), 0 2px 6px rgba(0,0,0,.2);
+  transform:translateY(3px);
+}
+
+/* NAV TABS */
+.nav-tab{position:relative;}
+
+/* QUIZ OPTIONS (.q-opt) */
+.q-opt{
+  background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.05) 100%);
+  border:1px solid rgba(255,255,255,.14);
+  color:#c8d0f0;
+  box-shadow:0 4px 0 rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.2);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border-radius:9px;cursor:pointer;padding:.72rem 1rem;font-size:.88rem;
+  text-align:left;font-family:var(--fb);font-weight:500;width:100%;
+}
+.q-opt:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.12) 100%);
+  border-color:rgba(196,181,253,.45);color:#f0f2ff;
+  box-shadow:0 6px 0 rgba(0,0,0,.3), 0 4px 12px rgba(196,181,253,.15);
+  transform:translateY(-2px);
+}
+.q-opt:active{
+  box-shadow:0 1px 0 rgba(0,0,0,.25);
+  transform:translateY(3px);
+}
+.q-opt.ok{
+  background:linear-gradient(180deg,#bbf7d0 0%,#86efac 100%);
+  border-color:#4ade80;color:#14532d;font-weight:700;
+  box-shadow:0 4px 0 #15803d, 0 6px 14px rgba(34,197,94,.3);
+}
+.q-opt.no{
+  background:linear-gradient(180deg,#fecaca 0%,#fca5a5 100%);
+  border-color:#f87171;color:#7f1d1d;
+  box-shadow:0 4px 0 #b91c1c, 0 6px 14px rgba(239,68,68,.25);
+}
+
+/* DISORDER / COMP BUTTONS (.db) */
+.db{
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.06) 100%);
+  border:1.5px solid rgba(255,255,255,.15);color:#c8d0f0;
+  box-shadow:0 4px 0 rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.2);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border-radius:8px;cursor:pointer;font-size:.84rem;font-weight:600;
+  font-family:var(--fb);padding:.5rem 1rem;
+}
+.db:hover{
+  border-color:rgba(196,181,253,.5);color:#e9d5ff;
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.12) 100%);
+  box-shadow:0 6px 0 rgba(0,0,0,.35), 0 5px 12px rgba(196,181,253,.2);
+  transform:translateY(-2px);
+}
+.db:active{
+  box-shadow:0 1px 0 rgba(0,0,0,.3);
+  transform:translateY(3px);
+}
+.db.on{
+  background:linear-gradient(180deg,#a78bfa 0%,#7c3aed 100%);
+  border-color:#c4b5fd;color:#fff;font-weight:700;
+  box-shadow:0 4px 0 #4c1d95, 0 6px 14px rgba(124,58,237,.4);
+}
+.db.ok-d{
+  background:linear-gradient(180deg,#bbf7d0 0%,#4ade80 100%);
+  border-color:#16a34a;color:#14532d;
+  box-shadow:0 4px 0 #166534, 0 6px 12px rgba(34,197,94,.3);
+}
+.db.no-d{
+  background:linear-gradient(180deg,#fecaca 0%,#f87171 100%);
+  border-color:#b91c1c;color:#7f1d1d;
+  box-shadow:0 3px 0 #991b1b;
+}
+
+/* TIC-TAC-TOE SCENARIO NAV BUTTONS (.ttt-btn) */
+.ttt-btn{
+  background:linear-gradient(180deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.06) 100%);
+  border:1.5px solid rgba(255,255,255,.15);color:#9ca8d4;
+  box-shadow:0 4px 0 rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.15);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border-radius:7px;cursor:pointer;font-size:.73rem;font-weight:600;
+  padding:.35rem .85rem;font-family:var(--fb);
+}
+.ttt-btn:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.12) 100%);
+  border-color:rgba(196,181,253,.4);color:#c4b5fd;
+  box-shadow:0 6px 0 rgba(0,0,0,.3), 0 5px 12px rgba(196,181,253,.15);
+  transform:translateY(-2px);
+}
+.ttt-btn:active{box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translateY(3px);}
+.ttt-btn.on{
+  background:linear-gradient(180deg,#a78bfa 0%,#7c3aed 100%);
+  border-color:#c4b5fd;color:#fff;font-weight:700;
+  box-shadow:0 4px 0 #4c1d95, 0 6px 14px rgba(124,58,237,.4);
+}
+
+/* GAME GRID CELLS (.gc) */
+.gc{
+  background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.05) 100%);
+  border:1px solid rgba(255,255,255,.12);color:#b8c0e0;
+  box-shadow:0 4px 0 rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.15);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  cursor:pointer;padding:.78rem .4rem;text-align:center;font-size:.8rem;
+  font-family:var(--fm);
+}
+.gc:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.1) 100%);
+  border-color:rgba(196,181,253,.4);color:#c4b5fd;
+  box-shadow:0 6px 0 rgba(0,0,0,.35), 0 5px 14px rgba(196,181,253,.2);
+  transform:translateY(-3px);
+}
+.gc:active{box-shadow:0 1px 0 rgba(0,0,0,.3);transform:translateY(3px);}
+.gc.sel{
+  background:linear-gradient(180deg,#a78bfa 0%,#7c3aed 100%);
+  border-color:#c4b5fd;color:#fff;font-weight:700;
+  box-shadow:0 4px 0 #4c1d95, 0 6px 16px rgba(124,58,237,.45);
+}
+.gc.ok-c{
+  background:linear-gradient(180deg,#bbf7d0 0%,#4ade80 100%);
+  border-color:#16a34a;color:#14532d;font-weight:700;
+  box-shadow:0 4px 0 #166534;
+}
+.gc.no-c{
+  background:linear-gradient(180deg,#fecaca 0%,#f87171 100%);
+  border-color:#b91c1c;color:#7f1d1d;font-weight:700;
+  box-shadow:0 3px 0 #991b1b;
+}
+.gc.mis{
+  background:linear-gradient(180deg,#fef3c7 0%,#fcd34d 100%);
+  border-color:#d97706;color:#78350f;font-weight:700;
+  box-shadow:0 3px 0 #b45309;border-style:dashed;
+}
+
+/* HOME CARDS (.hcard) */
+.hcard{
+  cursor:pointer;border-radius:14px;padding:1.5rem 1.25rem;
+  box-shadow:0 6px 0 rgba(0,0,0,.3), 0 8px 18px rgba(0,0,0,.2);
+  transition:transform .08s ease,box-shadow .08s ease;
+  display:flex;flex-direction:column;gap:.45rem;
+  position:relative;overflow:hidden;
+}
+.hcard:hover{
+  box-shadow:0 8px 0 rgba(0,0,0,.35), 0 10px 22px rgba(0,0,0,.25);
+  transform:translateY(-2px);
+}
+.hcard:active{
+  box-shadow:0 2px 0 rgba(0,0,0,.3);
+  transform:translateY(4px);
+}
+
+/* ABG CASE OPTIONS */
+.case-opt{
+  background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.05) 100%);
+  border:1px solid rgba(255,255,255,.13);color:#c8d0f0;
+  box-shadow:0 4px 0 rgba(0,0,0,.3), 0 3px 8px rgba(0,0,0,.15);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  border-radius:9px;cursor:pointer;padding:.62rem 1rem;
+  font-size:.87rem;text-align:left;font-family:var(--fb);font-weight:500;width:100%;
+}
+.case-opt:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.1) 100%);
+  border-color:rgba(196,181,253,.4);color:#f0f2ff;
+  box-shadow:0 6px 0 rgba(0,0,0,.35), 0 5px 14px rgba(196,181,253,.2);
+  transform:translateY(-3px);
+}
+.case-opt:active{box-shadow:0 1px 0 rgba(0,0,0,.3);transform:translateY(3px);}
+.case-opt.correct{
+  background:linear-gradient(180deg,#bbf7d0 0%,#4ade80 100%);
+  border-color:#16a34a;color:#14532d;font-weight:700;
+  box-shadow:0 4px 0 #166534, 0 6px 14px rgba(34,197,94,.3);
+}
+.case-opt.wrong{
+  background:linear-gradient(180deg,#fecaca 0%,#f87171 100%);
+  border-color:#b91c1c;color:#7f1d1d;
+  box-shadow:0 3px 0 #991b1b;
+}
+
+/* REVEAL BTN */
+.reveal-btn{
+  background:linear-gradient(180deg,rgba(196,181,253,.2) 0%,rgba(196,181,253,.1) 100%);
+  border:1.5px solid rgba(196,181,253,.35);color:#c4b5fd;
+  box-shadow:0 4px 0 rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.15);
+  transform:translateY(0);
+  transition:transform .08s ease,box-shadow .08s ease;
+  padding:.42rem 1rem;border-radius:7px;cursor:pointer;
+  font-size:.78rem;font-weight:700;font-family:var(--fb);
+  margin-top:.5rem;display:inline-block;
+}
+.reveal-btn:hover{
+  background:linear-gradient(180deg,rgba(196,181,253,.3) 0%,rgba(196,181,253,.18) 100%);
+  color:#e9d5ff;
+  box-shadow:0 6px 0 rgba(0,0,0,.3), 0 5px 12px rgba(196,181,253,.2);
+  transform:translateY(-2px);
+}
+.reveal-btn:active{box-shadow:0 1px 0 rgba(0,0,0,.25);transform:translateY(3px);}
+
+/* CALC BUTTON (inside calc-box) */
+.calc-box .btn-p{
+  background:linear-gradient(180deg,#9d77ff 0%,#7c3aed 45%,#5b21b6 100%);
+  box-shadow:0 5px 0 #3b0764, 0 7px 14px rgba(124,58,237,.4);
+}
+
+/* PRACTICE page show-answer btn */
+button.btn-g[onclick^="togglePCA"]{
+  background:linear-gradient(180deg,rgba(196,181,253,.18) 0%,rgba(196,181,253,.08) 100%);
+  box-shadow:0 4px 0 rgba(0,0,0,.25);
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ INSTITUTIONAL BANNER ═══ -->
+<div class="inst-banner">
+  <div class="banner-inner">
+    <div class="banner-logo">
+      <img src="data:image/jpeg;base64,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" alt="IAU Logo">
+    </div>
+    <div class="banner-center">
+      <div class="banner-title">ABG <em>Interactive</em> Learning Platform</div>
+      <div class="banner-college">College of Applied Medical Sciences &ndash; Jubail &nbsp;&bull;&nbsp; Imam Abdulrahman Bin Faisal University</div>
+      <div class="banner-dept-row">
+        <span class="dept-pill">Anesthesia Technology Dept.</span>
+        <span class="dept-pill">Respiratory Care Dept.</span>
+      </div>
+    </div>
+    <div class="banner-faculty">
+      <div class="fac-label">&#127979; Presented by</div>
+      <div class="fac-persons">
+        <div class="fac-person">
+          <div class="fac-name"><strong>Dr. Mohamed Eldosoky Salama</strong></div>
+          <div class="fac-role">Assoc. Prof. Medical Physiology</div>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.15);margin:.45rem 0"></div>
+        <div class="fac-person">
+          <div class="fac-name"><strong>Dr. Sally Abed</strong></div>
+          <div class="fac-role">Assoc. Prof. Internal Medicine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB NAV ═══ -->
+<div class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="nav-tab active" onclick="showPage('home',this)"><span class="tab-icon">&#127968;</span>Home</button>
+    <button class="nav-tab" onclick="showPage('basics',this)"><span class="tab-icon">&#9881;</span>Basics</button>
+    <button class="nav-tab" onclick="showPage('defense',this)"><span class="tab-icon">&#128737;</span>Defense</button>
+    <button class="nav-tab" onclick="showPage('buffers',this)"><span class="tab-icon">&#128296;</span>Buffers</button>
+    <button class="nav-tab" onclick="showPage('equation',this)"><span class="tab-icon">&#10006;</span>Equation</button>
+    <button class="nav-tab" onclick="showPage('disturbances',this)"><span class="tab-icon">&#128200;</span>Disturbances</button>
+    <button class="nav-tab" onclick="showPage('compensation',this)"><span class="tab-icon">&#8646;</span>Compensation</button>
+    <button class="nav-tab" onclick="showPage('aniongap',this)"><span class="tab-icon">&#8721;</span>Anion Gap</button>
+    <button class="nav-tab" onclick="showPage('baseexcess',this)"><span class="tab-icon">&#177;</span>Base Excess</button>
+    <button class="nav-tab" onclick="showPage('practice',this)"><span class="tab-icon">&#128196;</span>Practice</button>
+    <button class="nav-tab" onclick="showPage('game',this)"><span class="tab-icon">&#127918;</span>Game</button>
+    <button class="nav-tab" onclick="showPage('abgcases',this)"><span class="tab-icon">&#127973;</span>ABG Cases</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ PAGES ═══════════════════ -->
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+<div class="page-wrap">
+  <div class="ref-strip">
+    <div class="ref-item"><span class="ref-lbl">pH</span><span class="ref-val">7.35 &ndash; 7.45</span></div>
+    <div class="ref-item"><span class="ref-lbl">PaCO&#8322;</span><span class="ref-val">35 &ndash; 45 mmHg</span></div>
+    <div class="ref-item"><span class="ref-lbl">HCO&#8323;&#8315;</span><span class="ref-val">22 &ndash; 26 mEq/L</span></div>
+    <div class="ref-item"><span class="ref-lbl">BE</span><span class="ref-val">&minus;2 to +2 mEq/L</span></div>
+    <div class="ref-item"><span class="ref-lbl">Venous pH</span><span class="ref-val">7.31 &ndash; 7.41</span></div>
+  </div>
+  <div class="pg-header">
+    <span class="pg-tag">ANPS 207 &bull; PHYL 211 &bull; PHYL 232</span>
+    <div class="pg-title">Arterial Blood Gas<br>Interpretation</div>
+    <p class="pg-sub">A complete interactive study module covering acid&#8202;&ndash;&#8202;base balance, the four disturbances, compensation states, and clinical case practice.</p>
+  </div>
+  <div class="home-cards-grid">
+    <div class="hcard hcard-teal" onclick="goPage('basics')">
+      <span class="hbadge">Sections 1&ndash;5</span>
+      <div class="hcard-icon">&#9881;&#65039;</div>
+      <div class="hcard-title">Fundamentals</div>
+      <div class="hcard-desc">pH range, why pH matters, acidosis &amp; alkalosis effects, lines of defense, buffers, Henderson-Hasselbalch.</div>
+    </div>
+    <div class="hcard hcard-blue" onclick="goPage('disturbances')">
+      <span class="hbadge">Section 6</span>
+      <div class="hcard-icon">&#128200;</div>
+      <div class="hcard-title">Disturbances</div>
+      <div class="hcard-desc">The 4 acid-base disorders, clinical causes from the lecture, and reference summary table.</div>
+    </div>
+    <div class="hcard hcard-violet" onclick="goPage('compensation')">
+      <span class="hbadge">Section 7</span>
+      <div class="hcard-icon">&#8646;</div>
+      <div class="hcard-title">Compensation</div>
+      <div class="hcard-desc">All compensation states using the tic-tac-toe grid method — uncompensated, partial, and full.</div>
+    </div>
+    <div class="hcard hcard-amber" onclick="goPage('aniongap')">
+      <span class="hbadge">Sections 8&ndash;9</span>
+      <div class="hcard-icon">&#8721;</div>
+      <div class="hcard-title">Anion Gap &amp; BE</div>
+      <div class="hcard-desc">SLAD mnemonic, interactive AG &amp; pH calculators, base excess/deficit, and treatment.</div>
+    </div>
+    <div class="hcard hcard-emerald" onclick="goPage('abgcases')">
+      <span class="hbadge">20 Cases</span>
+      <div class="hcard-icon">&#127973;</div>
+      <div class="hcard-title">ABG Case Studies</div>
+      <div class="hcard-desc">Real clinical cases with ABG reports, MCQ diagnosis, and full expert interpretation.</div>
+    </div>
+    <div class="hcard hcard-dark" onclick="goPage('game')">
+      <span class="hbadge">Interactive</span>
+      <div class="hcard-icon">&#127918;</div>
+      <div class="hcard-title">ABG Game</div>
+      <div class="hcard-desc">Test your skills: 10 clinical cases, tic-tac-toe grid method, 3 minutes per case.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BASICS (S1-S5) -->
+<div class="page" id="page-basics">
+<div class="page-wrap">
+  <div class="pg-header">
+    <span class="pg-tag">Sections 1 &ndash; 5</span>
+    <div class="pg-title">Acid&ndash;Base Fundamentals</div>
+    <p class="pg-sub">Normal values, importance of pH, effects of disturbances, lines of defense, and buffer systems.</p>
+  </div>
+  <!-- S1 -->
+  <h3 style="font-family:var(--fh);color:var(--navy);font-size:1.2rem;margin-bottom:.85rem">&#167;1 &nbsp;Acid-Base Balance</h3>
+  <div class="fml">7.35 &lt; Arterial pH &lt; 7.45 &nbsp;|&nbsp; pH &lt; 7.35 = Acidosis &nbsp;|&nbsp; pH &gt; 7.45 = Alkalosis</div>
+  <div class="grid2" style="margin-bottom:1.75rem">
+    <div class="card card-accent-teal">
+      <span class="badge b-teal">Normal Values</span>
+      <h3>Arterial Blood Gas Reference</h3>
+      <ul>
+        <li>Arterial pH: 7.35 &ndash; 7.45 &nbsp;(optimum 7.40)</li>
+        <li>Venous pH: 7.31 &ndash; 7.41</li>
+        <li>PaCO&#8322;: 35 &ndash; 45 mmHg</li>
+        <li>HCO&#8323;&#8315;: 22 &ndash; 26 mEq/L</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="badge b-blue">Why pH Matters</span>
+      <h3>Importance of pH Constancy</h3>
+      <ul>
+        <li>Enzyme system activity throughout the body</li>
+        <li>Movement of ions across cell membranes</li>
+        <li>Contraction of smooth and cardiac muscles</li>
+        <li>Propagation of nerve impulses</li>
+      </ul>
+    </div>
+    <div class="card card-accent-red">
+      <span class="badge b-red">Acidosis Effects (pH &lt; 7.35)</span>
+      <h3>CNS Depression</h3>
+      <ul>
+        <li>&#8595; Synaptic transmission</li>
+        <li>Disorientation</li>
+        <li>Coma</li>
+        <li>Death</li>
+      </ul>
+    </div>
+    <div class="card card-accent-amber">
+      <span class="badge b-amber">Alkalosis Effects (pH &gt; 7.45)</span>
+      <h3>CNS Over-Excitability</h3>
+      <ul>
+        <li>Nervousness</li>
+        <li>Muscle spasms / Tetany</li>
+        <li>Convulsions</li>
+        <li>Death</li>
+      </ul>
+    </div>
+  </div>
+  <!-- S2 -->
+  <h3 style="font-family:var(--fh);color:var(--navy);font-size:1.2rem;margin-bottom:.85rem;margin-top:1.5rem">&#167;2 &nbsp;Lines of Defense</h3>
+  <div class="tl" style="margin-bottom:2rem">
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-body">
+        <div class="tl-chip">&#9889; Within Seconds</div>
+        <h3>Chemical Buffers &mdash; 1st Line</h3>
+        <p>Mixture of weak acid + salt of its base. Immediately removes or releases H&#8314; ions. Bicarbonate, Phosphate, and Protein buffer systems.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-body">
+        <div class="tl-chip">&#128168; 1&ndash;3 Minutes</div>
+        <h3>Respiratory System &mdash; 2nd Line</h3>
+        <p>Controls CO&#8322; (volatile acid). <strong>2&times; more powerful than buffers.</strong> &#8595;pH &rarr; hyperventilation &rarr; &#8595;CO&#8322;. <em>Cannot eliminate fixed acids.</em></p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-body">
+        <div class="tl-chip">&#128336; Hours to Days</div>
+        <h3>Kidneys &mdash; 3rd Line (Most Powerful)</h3>
+        <p>Most powerful, slowest. Excretes acidic or basic urine. <strong>Only system that eliminates fixed (non-volatile) acids and H&#8314;.</strong></p>
+      </div>
+    </div>
+  </div>
+  <!-- S3 -->
+  <h3 style="font-family:var(--fh);color:var(--navy);font-size:1.2rem;margin-bottom:.85rem">&#167;3 &nbsp;Buffer Systems</h3>
+  <div class="grid3" style="margin-bottom:2rem">
+    <div class="card card-accent-teal">
+      <span class="badge b-teal">Most Important</span>
+      <h3>Bicarbonate Buffer</h3>
+      <div class="fml" style="font-size:.82rem;margin:.5rem 0">H&#8322;CO&#8323; + NaHCO&#8323;</div>
+      <p>Regulated by both lungs (CO&#8322;) and kidneys (HCO&#8323;&#8315;). Acts in plasma.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="badge b-blue">Intracellular</span>
+      <h3>Phosphate Buffer</h3>
+      <div class="fml" style="font-size:.82rem;margin:.5rem 0">NaH&#8322;PO&#8324; + Na&#8322;HPO&#8324;</div>
+      <p>Major role in renal tubular fluid and intracellular fluid.</p>
+    </div>
+    <div class="card card-accent-amber">
+      <span class="badge b-amber">Plasma &amp; RBC</span>
+      <h3>Protein Buffer</h3>
+      <div class="fml" style="font-size:.82rem;margin:.5rem 0">Protenic acid + Na Protienate</div>
+      <p>Includes plasma proteins and hemoglobin.</p>
+    </div>
+  </div>
+  <!-- S4 -->
+  <h3 style="font-family:var(--fh);color:var(--navy);font-size:1.2rem;margin-bottom:.85rem">&#167;4 &nbsp;Henderson-Hasselbalch Equation</h3>
+  <div class="fml" style="margin-bottom:1rem">pH = pK + log(HCO&#8323;&#8315; / H&#8322;CO&#8323;) &nbsp;&rarr;&nbsp; pH = 6.1 + log(HCO&#8323;&#8315; / 0.03 &times; PaCO&#8322;)</div>
+  <div class="card" style="margin-bottom:1.25rem">
+    <p style="font-size:.9rem;color:#b8c0e0;line-height:1.7">
+      <strong style="color:#0f1b3d">Example:</strong> pH = 6.1 + log(24/1.2) = 6.1 + 1.3 = <strong style="color:#0891b2">7.4</strong><br>
+      Normal ratio HCO&#8323;&#8315; : CO&#8322; = <strong style="color:#0891b2">20 : 1</strong> &nbsp;|&nbsp; H&#8322;CO&#8323; = 0.03 &times; PaCO&#8322;
+    </p>
+  </div>
+  <div class="calc-box" style="margin-bottom:2rem">
+    <h3>&#128300; pH Calculator</h3>
+    <div class="calc-row">
+      <div class="cf"><label>HCO&#8323;&#8315; (mEq/L)</label><input type="number" id="hco3" value="24" min="1" max="60" step=".5" oninput="doPH()"></div>
+      <div class="cf"><label>PaCO&#8322; (mmHg)</label><input type="number" id="pco2" value="40" min="1" max="120" step=".5" oninput="doPH()"></div>
+    </div>
+    <div class="c-res">
+      <div class="c-val" id="ph-out">7.40</div>
+      <div class="c-lbl">Calculated pH</div>
+      <div class="c-interp" id="ph-interp"></div>
+    </div>
+  </div>
+  <!-- S5 -->
+  <h3 style="font-family:var(--fh);color:var(--navy);font-size:1.2rem;margin-bottom:.85rem">&#167;5 &nbsp;Respiratory &amp; Renal Roles</h3>
+  <div class="grid2" style="margin-bottom:2rem">
+    <div class="card card-accent-teal">
+      <span class="badge b-teal">Respiratory System</span>
+      <h3>Controls CO&#8322; (Volatile Acid)</h3>
+      <ul>
+        <li>&#8595;pH &rarr; Hyperventilation &rarr; &#8595;CO&#8322; &rarr; &#8593;pH</li>
+        <li>&#8593;pH &rarr; Hypoventilation &rarr; &#8593;CO&#8322; &rarr; &#8595;pH</li>
+        <li style="color:#be123c">&#9888; Cannot eliminate fixed acids</li>
+      </ul>
+    </div>
+    <div class="card card-accent-blue">
+      <span class="badge b-blue">Kidneys</span>
+      <h3>Most Powerful (Slowest)</h3>
+      <ul>
+        <li>Acts over hours to several days</li>
+        <li>Excretes acidic or basic urine</li>
+        <li style="color:#047857">&#10003; Only system handling fixed acids</li>
+        <li>Most powerful acid-base regulator</li>
+      </ul>
+    </div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Fundamentals</span><div id="qz-basics"></div></div>
+</div>
+</div>
+
+<!-- DISTURBANCES -->
+<div class="page" id="page-disturbances">
+<div class="page-wrap">
+  <div class="pg-header">
+    <span class="pg-tag">Section 6</span>
+    <div class="pg-title">Acid-Base Disturbances</div>
+    <p class="pg-sub">The 4 disorders, their ABG changes, clinical causes, and compensatory mechanisms.</p>
+  </div>
+
+  <!-- SUMMARY TABLE -->
+  <div style="overflow-x:auto;border-radius:14px;border:2px solid #1e3a5f;box-shadow:0 4px 24px rgba(0,0,0,.35);margin-bottom:2.5rem">
+    <table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px">
+      <thead>
+        <tr style="background:linear-gradient(135deg,#1e2d5a,#1a3a6b)">
+          <th style="padding:.85rem 1.1rem;text-align:left;color:#ffffff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.15)">Disorder</th>
+          <th style="padding:.85rem .9rem;text-align:center;color:#ffffff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.15)">pH</th>
+          <th style="padding:.85rem .9rem;text-align:center;color:#ffffff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.15)">PaCO&#8322;</th>
+          <th style="padding:.85rem .9rem;text-align:center;color:#ffffff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;border-right:1px solid rgba(255,255,255,.15)">HCO&#8323;&#8315;</th>
+          <th style="padding:.85rem .9rem;text-align:left;color:#ffffff;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase">Compensation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#ffffff;border-bottom:1px solid #c7d2e8">
+          <td style="padding:.85rem 1.1rem;font-weight:800;color:#7f1d1d;font-size:.95rem;border-right:1px solid #dde3f0">&#128168; Respiratory Acidosis</td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#fee2e2;color:#991b1b;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8595; &lt;7.35</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#fee2e2;color:#991b1b;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8593; &gt;45</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dcfce7;color:#166534;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">Normal</span></td>
+          <td style="padding:.85rem .9rem;color:#1e3a5f;font-size:.88rem;font-weight:600">&#129168; Kidneys retain HCO&#8323;&#8315;</td>
+        </tr>
+        <tr style="background:#f0f6ff;border-bottom:1px solid #c7d2e8">
+          <td style="padding:.85rem 1.1rem;font-weight:800;color:#1e3a8a;font-size:.95rem;border-right:1px solid #dde3f0">&#128168; Respiratory Alkalosis</td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dbeafe;color:#1e40af;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8593; &gt;7.45</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dbeafe;color:#1e40af;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8595; &lt;35</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dcfce7;color:#166534;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">Normal</span></td>
+          <td style="padding:.85rem .9rem;color:#1e3a5f;font-size:.88rem;font-weight:600">&#129168; Kidneys excrete HCO&#8323;&#8315;</td>
+        </tr>
+        <tr style="background:#ffffff;border-bottom:1px solid #c7d2e8">
+          <td style="padding:.85rem 1.1rem;font-weight:800;color:#7f1d1d;font-size:.95rem;border-right:1px solid #dde3f0">&#128200; Metabolic Acidosis</td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#fee2e2;color:#991b1b;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8595; &lt;7.35</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dcfce7;color:#166534;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">Normal</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#fee2e2;color:#991b1b;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8595; &lt;22</span></td>
+          <td style="padding:.85rem .9rem;color:#1e3a5f;font-size:.88rem;font-weight:600">&#128168; Hyperventilation &#8595;CO&#8322;</td>
+        </tr>
+        <tr style="background:#f0f6ff">
+          <td style="padding:.85rem 1.1rem;font-weight:800;color:#1e3a8a;font-size:.95rem;border-right:1px solid #dde3f0">&#128200; Metabolic Alkalosis</td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dbeafe;color:#1e40af;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8593; &gt;7.45</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dcfce7;color:#166534;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">Normal</span></td>
+          <td style="padding:.85rem .9rem;text-align:center;border-right:1px solid #dde3f0"><span style="background:#dbeafe;color:#1e40af;font-weight:800;font-family:monospace;padding:.3rem .7rem;border-radius:6px;font-size:.92rem">&#8593; &gt;26</span></td>
+          <td style="padding:.85rem .9rem;color:#1e3a5f;font-size:.88rem;font-weight:600">&#128168; Hypoventilation &#8593;CO&#8322;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROW 1: RESPIRATORY -->
+  <h3 style="font-weight:800;color:#f0f2ff;font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">
+    <span style="background:linear-gradient(135deg,#dc2626,#f87171);padding:.3rem .85rem;border-radius:8px;font-size:.85rem;color:#fff;letter-spacing:.02em">&#128168; Respiratory Causes</span>
+  </h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.75rem">
+
+    <div style="background:linear-gradient(160deg,#1c1033,#1a1040);border:2px solid #ef4444;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(239,68,68,.2)">
+      <div style="background:linear-gradient(135deg,#dc2626,#b91c1c);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.65rem">
+        <span style="font-size:1.6rem">&#128168;</span>
+        <div>
+          <div style="font-weight:800;color:#fff;font-size:1rem">Respiratory Acidosis</div>
+          <div style="font-family:monospace;font-size:.72rem;color:#fca5a5;margin-top:.1rem">pH &#8595; &bull; PCO&#8322; &#8593;&gt;45 &bull; HCO&#8323; Normal</div>
+        </div>
+      </div>
+      <div style="padding:1rem 1.2rem">
+        <div style="font-size:.72rem;font-weight:700;color:#fca5a5;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.6rem">&#9881; Hypoventilation &rarr; CO&#8322; retention &rarr; &#8593; H&#8314;</div>
+        <div style="display:flex;flex-direction:column;gap:.4rem">
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128565;</span><span style="font-size:.87rem;color:#e8edf8">Decrease or absence of respiration</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128137;</span><span style="font-size:.87rem;color:#e8edf8">CNS depression — drugs, anesthesia, sedation</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129504;</span><span style="font-size:.87rem;color:#e8edf8">Lung disease — emphysema, bronchitis, pneumonia</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128683;</span><span style="font-size:.87rem;color:#e8edf8">Airway obstruction</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129464;</span><span style="font-size:.87rem;color:#e8edf8">Chest wall / neuromuscular disease</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128168;</span><span style="font-size:.87rem;color:#e8edf8">Severe asthma</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(160deg,#0f1e3d,#0d1e45);border:2px solid #3b82f6;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(59,130,246,.2)">
+      <div style="background:linear-gradient(135deg,#1d4ed8,#1e40af);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.65rem">
+        <span style="font-size:1.6rem">&#128168;</span>
+        <div>
+          <div style="font-weight:800;color:#fff;font-size:1rem">Respiratory Alkalosis</div>
+          <div style="font-family:monospace;font-size:.72rem;color:#93c5fd;margin-top:.1rem">pH &#8593; &bull; PCO&#8322; &#8595;&lt;35 &bull; HCO&#8323; Normal</div>
+        </div>
+      </div>
+      <div style="padding:1rem 1.2rem">
+        <div style="font-size:.72rem;font-weight:700;color:#93c5fd;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.6rem">&#9881; Hyperventilation &rarr; CO&#8322; blown off &rarr; &#8595; H&#8314;</div>
+        <div style="display:flex;flex-direction:column;gap:.4rem">
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128543;</span><span style="font-size:.87rem;color:#e8edf8">Anxiety / panic attacks</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128298;</span><span style="font-size:.87rem;color:#e8edf8">Pain</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129760;</span><span style="font-size:.87rem;color:#e8edf8">Fever</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#9968;</span><span style="font-size:.87rem;color:#e8edf8">Hypoxia — high altitude, pulmonary embolism</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129706;</span><span style="font-size:.87rem;color:#e8edf8">Excessive mechanical ventilation</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128119;</span><span style="font-size:.87rem;color:#e8edf8">Pregnancy</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128138;</span><span style="font-size:.87rem;color:#e8edf8">Salicylate toxicity (early stage)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 2: METABOLIC -->
+  <h3 style="font-weight:800;color:#f0f2ff;font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">
+    <span style="background:linear-gradient(135deg,#7c3aed,#a78bfa);padding:.3rem .85rem;border-radius:8px;font-size:.85rem;color:#fff;letter-spacing:.02em">&#128200; Metabolic Causes</span>
+  </h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem">
+
+    <div style="background:linear-gradient(160deg,#1c1033,#1a1040);border:2px solid #f87171;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(248,113,113,.2)">
+      <div style="background:linear-gradient(135deg,#b91c1c,#9f1239);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.65rem">
+        <span style="font-size:1.6rem">&#128200;</span>
+        <div>
+          <div style="font-weight:800;color:#fff;font-size:1rem">Metabolic Acidosis</div>
+          <div style="font-family:monospace;font-size:.72rem;color:#fca5a5;margin-top:.1rem">pH &#8595; &bull; HCO&#8323; &#8595;&lt;22 &bull; PCO&#8322; Normal</div>
+        </div>
+      </div>
+      <div style="padding:1rem 1.2rem">
+        <div style="font-size:.72rem;font-weight:700;color:#fca5a5;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.65rem">&#9881; HCO&#8323;&#8315; loss or acid accumulation</div>
+        <div style="background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:8px;padding:.6rem .8rem;margin-bottom:.55rem">
+          <div style="font-size:.7rem;font-weight:800;color:#fcd34d;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.45rem">&#9650; High Anion Gap &mdash; SLAD</div>
+          <div style="display:flex;flex-direction:column;gap:.35rem">
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#128138;</span><span style="font-size:.86rem;color:#e8edf8"><strong style="color:#fcd34d">S</strong>alicylate poisoning</span></div>
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#128151;</span><span style="font-size:.86rem;color:#e8edf8"><strong style="color:#fcd34d">L</strong>actic acidosis</span></div>
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#127863;</span><span style="font-size:.86rem;color:#e8edf8"><strong style="color:#fcd34d">A</strong>lcoholic ketoacidosis</span></div>
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#127852;</span><span style="font-size:.86rem;color:#e8edf8"><strong style="color:#fcd34d">D</strong>iabetic ketoacidosis (DKA)</span></div>
+          </div>
+        </div>
+        <div style="background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.25);border-radius:8px;padding:.6rem .8rem">
+          <div style="font-size:.7rem;font-weight:800;color:#6ee7b7;text-transform:uppercase;letter-spacing:.07em;margin-bottom:.45rem">&#9660; Normal Anion Gap</div>
+          <div style="display:flex;flex-direction:column;gap:.35rem">
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#128169;</span><span style="font-size:.86rem;color:#e8edf8">GI loss of HCO&#8323;&#8315; (diarrhea)</span></div>
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#129539;</span><span style="font-size:.86rem;color:#e8edf8">Renal failure</span></div>
+            <div style="display:flex;align-items:center;gap:.5rem"><span style="font-size:1rem">&#128148;</span><span style="font-size:.86rem;color:#e8edf8">Ammonium chloride (NH&#8324;Cl) ingestion</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(160deg,#0f1e3d,#0d1e45);border:2px solid #a78bfa;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(167,139,250,.2)">
+      <div style="background:linear-gradient(135deg,#7c3aed,#6d28d9);padding:.9rem 1.2rem;display:flex;align-items:center;gap:.65rem">
+        <span style="font-size:1.6rem">&#128200;</span>
+        <div>
+          <div style="font-weight:800;color:#fff;font-size:1rem">Metabolic Alkalosis</div>
+          <div style="font-family:monospace;font-size:.72rem;color:#c4b5fd;margin-top:.1rem">pH &#8593; &bull; HCO&#8323; &#8593;&gt;26 &bull; PCO&#8322; Normal</div>
+        </div>
+      </div>
+      <div style="padding:1rem 1.2rem">
+        <div style="font-size:.72rem;font-weight:700;color:#c4b5fd;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.6rem">&#9881; HCO&#8323;&#8315; gain or H&#8314; loss</div>
+        <div style="display:flex;flex-direction:column;gap:.4rem">
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129314;</span><span style="font-size:.87rem;color:#e8edf8">Vomiting / NG suction (loss of HCl)</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128138;</span><span style="font-size:.87rem;color:#e8edf8">Diuretic therapy — loss of H&#8314; and K&#8314;</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#128137;</span><span style="font-size:.87rem;color:#e8edf8">Excessive NaHCO&#8323; (antacids or IV infusion)</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#9889;</span><span style="font-size:.87rem;color:#e8edf8">Hypokalemia — H&#8314; shifts into cells</span></div>
+          <div style="display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.06);border-radius:8px;padding:.48rem .7rem"><span style="font-size:1.05rem;flex-shrink:0">&#129412;</span><span style="font-size:.87rem;color:#e8edf8">Hyperaldosteronism</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Disturbances &amp; Causes</span><div id="qz-dist"></div></div>
+</div>
+</div>
+
+<!-- DEFENSE PAGE -->
+<div class="page" id="page-defense">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 2</span><div class="pg-title">Lines of Defense</div><p class="pg-sub">Three mechanisms that protect pH, acting at different speeds.</p></div>
+  <div class="tl" style="margin-bottom:2rem">
+    <div class="tl-item"><div class="tl-dot">1</div><div class="tl-body"><div class="tl-chip">&#9889; Seconds</div><h3>Chemical Buffers</h3><p>Fastest line. Weak acid + salt of its base. Immediately resists pH change. Bicarbonate, Phosphate, and Protein buffer systems all act here.</p></div></div>
+    <div class="tl-item"><div class="tl-dot">2</div><div class="tl-body"><div class="tl-chip">&#128168; 1&ndash;3 Min</div><h3>Respiratory System</h3><p>2&times; more powerful than buffers. Controls CO&#8322; (volatile acid). &#8595;pH &rarr; hyperventilation. &#8593;pH &rarr; hypoventilation. <em>Cannot handle fixed acids.</em></p></div></div>
+    <div class="tl-item"><div class="tl-dot">3</div><div class="tl-body"><div class="tl-chip">&#128336; Hours &ndash; Days</div><h3>Kidneys (Most Powerful)</h3><p>Slowest but strongest. Excretes acidic or basic urine. Only system eliminating fixed non-volatile acids and H&#8314;.</p></div></div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Defense</span><div id="qz-defense"></div></div>
+</div>
+</div>
+
+<!-- BUFFERS PAGE -->
+<div class="page" id="page-buffers">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 3</span><div class="pg-title">Buffer Systems</div><p class="pg-sub">Mixtures of weak acid + salt of its base that resist pH change.</p></div>
+  <div class="grid3" style="margin-bottom:2rem">
+    <div class="card card-accent-teal"><span class="badge b-teal">Most Important</span><h3>Bicarbonate</h3><div class="fml" style="font-size:.82rem;margin:.5rem 0">H&#8322;CO&#8323; + NaHCO&#8323;</div><p>Dual regulation by lungs and kidneys. Acts in plasma. Most clinically relevant.</p></div>
+    <div class="card card-accent-blue"><span class="badge b-blue">Intracellular</span><h3>Phosphate</h3><div class="fml" style="font-size:.82rem;margin:.5rem 0">NaH&#8322;PO&#8324; + Na&#8322;HPO&#8324;</div><p>Renal tubular fluid and intracellular fluid buffering.</p></div>
+    <div class="card card-accent-amber"><span class="badge b-amber">Plasma &amp; RBC</span><h3>Protein</h3><div class="fml" style="font-size:.82rem;margin:.5rem 0">Protenic acid + Na Protienate</div><p>Plasma proteins and hemoglobin. Acts in blood and cells.</p></div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Buffers</span><div id="qz-buffers"></div></div>
+</div>
+</div>
+
+<!-- EQUATION PAGE -->
+<div class="page" id="page-equation">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 4</span><div class="pg-title">Henderson-Hasselbalch</div><p class="pg-sub">The mathematical relationship between pH, bicarbonate, and carbonic acid.</p></div>
+  <div class="fml" style="margin-bottom:1.25rem">pH = pK + log(HCO&#8323;&#8315; / H&#8322;CO&#8323;) &nbsp;&rarr;&nbsp; pH = 6.1 + log(HCO&#8323;&#8315; / 0.03 &times; PaCO&#8322;)</div>
+  <div class="card" style="margin-bottom:1.5rem"><p style="font-size:.9rem;color:#b8c0e0;line-height:1.7"><strong style="color:#0f1b3d">Example:</strong> pH = 6.1 + log(24/1.2) = 6.1 + 1.3 = <strong>7.4</strong> &nbsp;|&nbsp; Normal ratio HCO&#8323;&#8315;:CO&#8322; = <strong>20:1</strong> &nbsp;|&nbsp; H&#8322;CO&#8323; = 0.03 &times; PaCO&#8322;</p></div>
+  <div class="calc-box" style="margin-bottom:2rem">
+    <h3>&#128300; Interactive pH Calculator</h3>
+    <div class="calc-row">
+      <div class="cf"><label>HCO&#8323;&#8315; (mEq/L)</label><input type="number" id="hco3b" value="24" min="1" max="60" step=".5" oninput="doPH2()"></div>
+      <div class="cf"><label>PaCO&#8322; (mmHg)</label><input type="number" id="pco2b" value="40" min="1" max="120" step=".5" oninput="doPH2()"></div>
+    </div>
+    <div class="c-res"><div class="c-val" id="ph-out2">7.40</div><div class="c-lbl">Calculated pH</div><div class="c-interp" id="ph-interp2"></div></div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Equation</span><div id="qz-equation"></div></div>
+</div>
+</div>
+
+<!-- COMPENSATION PAGE -->
+<div class="page" id="page-compensation">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 7 &mdash; Tic-Tac-Toe Method</span><div class="pg-title">Compensation States</div><p class="pg-sub">The highlighted pattern in the 3&times;3 grid identifies the disorder and compensation status.</p></div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;box-shadow:var(--shadow);margin-bottom:2rem">
+    <div class="sc-title" id="ttt-t">Normal Acid-Base Balance</div>
+    <div class="sc-desc" id="ttt-d">All values within normal range.</div>
+    <div class="ttt-nav" id="ttt-nav"></div>
+    <div class="ttt-wrap">
+      <table class="ttt">
+        <thead><tr><th style="text-align:left">Parameter</th><th>Acidosis</th><th>Normal (7.35&ndash;7.40)</th><th>Normal (7.40&ndash;7.45)</th><th>Alkalosis</th></tr></thead>
+        <tbody>
+          <tr><td class="rl">pH</td><td class="tc" id="T00">&lt;7.35</td><td class="tc" id="T01">7.35&ndash;7.40</td><td class="tc" id="T01b">7.40&ndash;7.45</td><td class="tc" id="T02">&gt;7.45</td></tr>
+          <tr><td class="rl">PaCO&#8322;</td><td class="tc" id="T10">&gt;45</td><td class="tc" id="T11" colspan="2">35&ndash;45</td><td class="tc" id="T12">&lt;35</td></tr>
+          <tr><td class="rl">HCO&#8323;&#8315;</td><td class="tc" id="T20">&lt;22</td><td class="tc" id="T21" colspan="2">22&ndash;26</td><td class="tc" id="T22">&gt;26</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Compensation</span><div id="qz-comp"></div></div>
+</div>
+</div>
+
+<!-- ANION GAP PAGE -->
+<div class="page" id="page-aniongap">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 8</span><div class="pg-title">Anion Gap</div><p class="pg-sub">Identifies the cause of metabolic acidosis.</p></div>
+  <div class="fml" style="margin-bottom:1.5rem">AG = Na&#8314; &minus; (Cl&#8315; + HCO&#8323;&#8315;) &nbsp;|&nbsp; Normal: 9&ndash;14 mEq/L</div>
+  <div class="grid2" style="margin-bottom:1.5rem">
+    <div class="card card-accent-red"><span class="badge b-red">AG &gt; 14</span><h3>High Anion Gap &mdash; SLAD</h3><ul><li><strong>S</strong>alicylate poisoning</li><li><strong>L</strong>actic acidosis</li><li><strong>A</strong>lcoholic ketoacidosis</li><li><strong>D</strong>iabetic ketoacidosis (DKA)</li></ul></div>
+    <div class="card card-accent-teal"><span class="badge b-teal">AG 9&ndash;14</span><h3>Normal Anion Gap</h3><ul><li>GI HCO&#8323;&#8315; loss (diarrhea)</li><li>Renal failure</li><li>NH&#8324;Cl ingestion</li></ul></div>
+  </div>
+  <div class="calc-box" style="margin-bottom:2rem">
+    <h3>&#128300; Anion Gap Calculator</h3>
+    <div class="calc-row">
+      <div class="cf"><label>Na&#8314; (mEq/L)</label><input type="number" id="na" value="140" oninput="doAG()"></div>
+      <div class="cf"><label>Cl&#8315; (mEq/L)</label><input type="number" id="cl" value="105" oninput="doAG()"></div>
+      <div class="cf"><label>HCO&#8323;&#8315; (mEq/L)</label><input type="number" id="ag-hco3" value="24" oninput="doAG()"></div>
+    </div>
+    <div class="c-res"><div class="c-val" id="ag-out">11</div><div class="c-lbl">Anion Gap (mEq/L)</div><div class="c-interp" id="ag-interp"></div></div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Anion Gap</span><div id="qz-ag"></div></div>
+</div>
+</div>
+
+<!-- BASE EXCESS PAGE -->
+<div class="page" id="page-baseexcess">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Section 9</span><div class="pg-title">Base Excess / Deficit</div><p class="pg-sub">Reflects the metabolic component. Normal: &minus;2 to +2 mEq/L.</p></div>
+  <div class="grid2" style="margin-bottom:1.5rem">
+    <div class="card card-accent-red"><span class="badge b-red">Negative BE (&lt; &minus;2)</span><h3>Base Deficit &rarr; Metabolic Acidosis</h3><p>Deficit of base (or excess acid).</p><p style="margin-top:.65rem"><strong style="color:#0891b2">Treatment:</strong> IV NaHCO&#8323;</p></div>
+    <div class="card card-accent-blue"><span class="badge b-blue">Positive BE (&gt; +2)</span><h3>Base Excess &rarr; Metabolic Alkalosis</h3><p>Excess base (or deficit of acid).</p><p style="margin-top:.65rem"><strong style="color:#0891b2">Treatment:</strong> NH&#8324;Cl</p></div>
+  </div>
+  <div class="calc-box" style="margin-bottom:2rem;background:#ffffff;border:2px solid #e2e8f0;">
+    <h3 style="color:#1e2d5a">Base Excess Visual Scale</h3>
+    <div class="be-scale"><div class="be-nz"></div><div class="be-mk" id="be-mk" style="left:50%;background:var(--grn)"></div></div>
+    <div class="be-lbs"><span>&larr; Acidosis (&minus;10)</span><span>Normal (&minus;2 to +2)</span><span>Alkalosis (+10) &rarr;</span></div>
+    <div style="margin-top:1.25rem;display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
+      <div class="cf" style="flex:0 0 170px"><label style="color:#1e3a5f;font-weight:700">Enter BE value</label><input type="number" id="be-in" value="0" min="-20" max="20" step=".5" oninput="doBE()" style="color:#1e3a5f;background:#fff;border-color:#cbd5e1"></div>
+      <div id="be-res" style="font-size:.9rem;font-weight:600;padding-bottom:.4rem"></div>
+    </div>
+  </div>
+  <div class="qbox"><span class="q-tag">Quiz &mdash; Base Excess</span><div id="qz-be"></div></div>
+</div>
+</div>
+
+<!-- PRACTICE PAGE -->
+<div class="page" id="page-practice">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Dr. El-dosoky PHYL 232 Lecture</span><div class="pg-title">Practice Cases</div><p class="pg-sub">Apply the tic-tac-toe method to each ABG result. Click "Show Answer" to reveal the diagnosis.</p></div>
+  <div class="practice-list" id="practice-cases"></div>
+</div>
+</div>
+
+<!-- GAME PAGE -->
+<div class="page" id="page-game">
+<div class="page-wrap">
+  <div class="pg-header"><span class="pg-tag">Interactive Game</span><div class="pg-title">ABG Tic-Tac-Toe Challenge</div><p class="pg-sub">Interpret 10 clinical cases. 3 minutes per case.</p></div>
+
+  <div class="game-start-wrap" id="g-start">
+    <div class="game-start-icon">&#127918;</div>
+    <h2>Ready to Test Your Skills?</h2>
+    <p>10 clinical ABG cases. Use the tic-tac-toe grid to classify each value, then name the disorder and compensation status. You have 3 minutes per case.</p>
+    <button class="btn btn-primary" style="font-size:1rem;padding:1rem 2.5rem" id="start-btn">Start Game</button>
+  </div>
+
+  <div class="game-play-wrap" id="g-play">
+    <div class="g-hd">
+      <div class="g-hd-title">Case <span id="g-cnum">1</span> / 10</div>
+      <div class="g-stats">
+        <div class="stat-chip"><div class="stat-val" id="g-score">0</div><div class="stat-lbl">Score</div></div>
+        <div class="stat-chip"><div class="stat-val" id="g-timer">180</div><div class="stat-lbl">Seconds</div></div>
+        <div class="stat-chip"><div class="stat-val" id="g-streak">0</div><div class="stat-lbl">Streak &#128293;</div></div>
+      </div>
+    </div>
+    <div class="tb-wrap"><div class="tb" id="g-tb"></div></div>
+    <div class="g-case-card">
+      <div class="g-case-lbl">Clinical Scenario</div>
+      <div class="g-case-scen" id="g-scen">Loading...</div>
+      <div class="g-vals" id="g-vals"></div>
+    </div>
+    <div class="step-lbl">Step 1 &mdash; Click where each value falls:</div>
+    <div class="gg-wrap">
+      <table class="gg">
+        <thead><tr><th></th><th>Acidosis</th><th>Normal<br><small>7.35&ndash;7.40</small></th><th>Normal<br><small>7.40&ndash;7.45</small></th><th>Alkalosis</th></tr></thead>
+        <tbody>
+          <tr><td class="rl">pH</td>
+            <td class="gc" id="G00">&lt;7.35</td>
+            <td class="gc" id="G01">7.35&ndash;7.40</td>
+            <td class="gc" id="G01b">7.40&ndash;7.45</td>
+            <td class="gc" id="G02">&gt;7.45</td>
+          </tr>
+          <tr><td class="rl">PaCO&#8322;</td>
+            <td class="gc" id="G10">&gt;45 mmHg</td>
+            <td class="gc" id="G11" colspan="2">35&ndash;45 mmHg</td>
+            <td class="gc" id="G12">&lt;35 mmHg</td>
+          </tr>
+          <tr><td class="rl">HCO&#8323;&#8315;</td>
+            <td class="gc" id="G20">&lt;22 mEq/L</td>
+            <td class="gc" id="G21" colspan="2">22&ndash;26 mEq/L</td>
+            <td class="gc" id="G22">&gt;26 mEq/L</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="step-lbl">Step 2 &mdash; Select the disorder:</div>
+    <div class="diag-row" id="dis-row">
+      <button class="db" id="db-ra">Respiratory Acidosis</button>
+      <button class="db" id="db-ralk">Respiratory Alkalosis</button>
+      <button class="db" id="db-ma">Metabolic Acidosis</button>
+      <button class="db" id="db-malk">Metabolic Alkalosis</button>
+    </div>
+    <div class="step-lbl" style="margin-top:.5rem">Step 3 &mdash; Compensation status:</div>
+    <div class="diag-row" id="comp-row">
+      <button class="db" id="db-unc">Uncompensated</button>
+      <button class="db" id="db-part">Partially Compensated</button>
+      <button class="db" id="db-full">Fully Compensated</button>
+    </div>
+    <div class="g-fb" id="g-fb"></div>
+    <div class="g-act">
+      <button class="btn btn-primary" id="g-sub">Submit Answer &#10003;</button>
+      <button class="btn btn-ghost hidden" id="g-nxt">Next Case &rarr;</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-overlay hidden" id="res-ov">
+  <div class="results-modal">
+    <div style="font-size:2.5rem;margin-bottom:.5rem">&#127881;</div>
+    <h2>Game Complete!</h2>
+    <div class="result-score" id="res-sc">0/10</div>
+    <div class="result-lbl" id="res-lbl"></div>
+    <div class="result-grid">
+      <div class="res-st"><div class="res-sv" id="res-cor">0</div><div class="res-sl">Correct</div></div>
+      <div class="res-st"><div class="res-sv" id="res-avg">0s</div><div class="res-sl">Avg Time</div></div>
+      <div class="res-st"><div class="res-sv" id="res-str">0</div><div class="res-sl">Best Streak</div></div>
+      <div class="res-st"><div class="res-sv" id="res-pct">0%</div><div class="res-sl">Accuracy</div></div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:.65rem" id="play-again-btn">Play Again &#8635;</button>
+    <button class="btn btn-ghost" style="width:100%;justify-content:center" onclick="document.getElementById('res-ov').classList.add('hidden')">Review Content</button>
+  </div>
+</div>
+
+<!-- ABG CASES PAGE -->
+<div class="page" id="page-abgcases">
+<div class="pw">
+  <div class="ph-tag">Clinical ABG Cases</div>
+  <div class="ph-title">ABG Case Studies</div>
+  <div class="ph-divider"></div>
+  <p class="ph-sub" style="margin-bottom:1.5rem">Read each clinical scenario, study the ABG report, then select the correct diagnosis. Review the full interpretation after answering.</p>
+
+  <div class="cases-score-bar">
+    <div>
+      <div class="score-title">&#127919; Your Score</div>
+      <div class="score-val" id="cases-score-val">0 / 20</div>
+    </div>
+    <div class="score-prog-wrap">
+      <div class="score-prog" id="cases-score-prog" style="width:0%"></div>
+    </div>
+    <div style="font-size:.75rem;color:rgba(255,255,255,.6);font-family:var(--fm)" id="cases-answered">0 of 20 answered</div>
+  </div>
+
+  <div id="abg-cases-list"></div>
+</div>
+</div>
+
+
+<script>
+// ═══ PAGE NAVIGATION ═══
+function showPage(id,tabEl){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-tab').forEach(function(t){t.classList.remove('active');});
+  var pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  if(tabEl)tabEl.classList.add('active');
+  window.scrollTo(0,0);
+}
+function goPage(id){
+  var tabs=document.querySelectorAll('.nav-tab');
+  var matchTab=null;
+  tabs.forEach(function(t){
+    var oc=t.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+id+"'")>=0){matchTab=t;}
+  });
+  showPage(id,matchTab);
+}
+
+
+// ═══ CALCULATORS ═══
+function calcPH(hco3Val,co2Val){
+  var h=parseFloat(hco3Val)||24;
+  var c=parseFloat(co2Val)||40;
+  return (6.1+Math.log10(h/(0.03*c))).toFixed(2);
+}
+function setInterpStyle(el,ph){
+  if(ph<7.35){el.textContent='Acidosis';el.style.background='var(--red-lt)';el.style.color='var(--red)';}
+  else if(ph>7.45){el.textContent='Alkalosis';el.style.background='var(--blu-lt)';el.style.color='var(--blu)';}
+  else{el.textContent='Normal';el.style.background='var(--grn-lt)';el.style.color='var(--grn)';}
+}
+function doPH(){
+  var v=calcPH(document.getElementById('hco3').value,document.getElementById('pco2').value);
+  document.getElementById('ph-out').textContent=v;
+  setInterpStyle(document.getElementById('ph-interp'),parseFloat(v));
+}
+function doPH2(){
+  var v=calcPH(document.getElementById('hco3b').value,document.getElementById('pco2b').value);
+  document.getElementById('ph-out2').textContent=v;
+  setInterpStyle(document.getElementById('ph-interp2'),parseFloat(v));
+}
+function doAG(){
+  var ag=parseFloat(document.getElementById('na').value||140)-(parseFloat(document.getElementById('cl').value||105)+parseFloat(document.getElementById('ag-hco3').value||24));
+  document.getElementById('ag-out').textContent=ag;
+  var el=document.getElementById('ag-interp');
+  if(ag>14){el.textContent='High AG > 14 (Metabolic Acidosis)';el.style.background='var(--red-lt)';el.style.color='var(--red)';}
+  else if(ag<9){el.textContent='Low AG < 9';el.style.background='var(--amber-lt)';el.style.color='var(--amber)';}
+  else{el.textContent='Normal AG (9-14)';el.style.background='var(--grn-lt)';el.style.color='var(--grn)';}
+}
+function doBE(){
+  var v=parseFloat(document.getElementById('be-in').value)||0;
+  document.getElementById('be-mk').style.left=Math.max(2,Math.min(98,((v+20)/40)*100))+'%';
+  var el=document.getElementById('be-res');
+  if(v<-2){
+    document.getElementById('be-mk').style.background='#dc2626';
+    el.style.color='#991b1b';el.style.fontWeight='700';
+    el.textContent='Metabolic Acidosis → treat with IV NaHCO₃';
+  } else if(v>2){
+    document.getElementById('be-mk').style.background='#2563eb';
+    el.style.color='#1d4ed8';el.style.fontWeight='700';
+    el.textContent='Metabolic Alkalosis → treat with NH₄Cl';
+  } else {
+    document.getElementById('be-mk').style.background='#059669';
+    el.style.color='#065f46';el.style.fontWeight='700';
+    el.textContent='Normal base excess';
+  }
+}
+doPH();doPH2();doAG();doBE();
+
+// ═══ TIC-TAC-TOE LEARNING ═══
+const SCENARIOS=[
+  {t:'Normal Acid-Base Balance',d:'All values within normal range.',ph:1,co2:1,hco3:1},
+  {t:'Respiratory Acidosis — Uncompensated',d:'pH↓ (primary CO₂ retention), PaCO₂↑, HCO₃⁻ normal (no compensation yet).',ph:0,co2:0,hco3:1},
+  {t:'Metabolic Acidosis — Uncompensated',d:'pH↓, HCO₃⁻↓ (primary), PaCO₂ normal (no respiratory compensation yet).',ph:0,co2:1,hco3:0},
+  {t:'Respiratory Alkalosis — Uncompensated',d:'pH↑, PaCO₂↓ (hyperventilation), HCO₃⁻ normal.',ph:2,co2:2,hco3:1},
+  {t:'Metabolic Alkalosis — Uncompensated',d:'pH↑, HCO₃⁻↑ (primary), PaCO₂ normal.',ph:2,co2:1,hco3:2},
+  {t:'Respiratory Acidosis — Partially Compensated',d:'pH still acidotic, CO₂↑ (primary), HCO₃⁻↑ (kidneys compensating, pH not yet normalized).',ph:0,co2:0,hco3:2},
+  {t:'Metabolic Acidosis — Partially Compensated',d:'pH still acidotic, HCO₃⁻↓ (primary), PaCO₂↓ (lungs compensating, pH not normalized).',ph:0,co2:2,hco3:0},
+  {t:'Respiratory Acidosis — Fully Compensated',d:'pH 7.35 = low-normal (7.35–7.40), CO₂↑ (primary still present), HCO₃⁻↑ (renal compensation complete).',ph:1,co2:0,hco3:2},
+  {t:'Metabolic Acidosis — Fully Compensated',d:'pH 7.35 = low-normal (7.35–7.40), HCO₃⁻↓ (primary), PaCO₂↓ (respiratory compensation complete).',ph:1,co2:2,hco3:0},
+  {t:'Respiratory Alkalosis — Fully Compensated',d:'pH 7.45 = high-normal (7.40–7.45), PaCO₂↓ (primary), HCO₃⁻↓ (renal compensation).',ph:3,co2:2,hco3:0},
+  {t:'Metabolic Alkalosis — Fully Compensated',d:'pH normalized to 7.45, HCO₃⁻↑ (primary), PaCO₂↑ (respiratory compensation).',ph:3,co2:0,hco3:2},
+];
+
+let tttIdx=0;
+function showTTT(i){
+  tttIdx=i;var s=SCENARIOS[i];
+  document.getElementById('ttt-t').textContent=s.t;
+  document.getElementById('ttt-d').textContent=s.d;
+  ['T00','T01','T01b','T02','T10','T11','T12','T20','T21','T22'].forEach(function(id){var el=document.getElementById(id);if(el)el.className='tc';});
+  function clsFor(c){return c===0?'tc hl-r':c===2?'tc hl-b':'tc hl';}
+  if(s.ph===3){document.getElementById('T01b').className='tc hl';}
+  else{document.getElementById('T0'+s.ph).className=clsFor(s.ph);}
+  document.getElementById('T1'+s.co2).className=clsFor(s.co2);
+  document.getElementById('T2'+s.hco3).className=clsFor(s.hco3);
+  document.querySelectorAll('.ttt-btn').forEach(function(b,j){b.classList.toggle('on',j===i);});
+}
+function buildTTTNav(){
+  var nav=document.getElementById('ttt-nav');
+  nav.innerHTML=SCENARIOS.map(function(s,i){return '<button class="ttt-btn" onclick="showTTT('+i+')">'+(i===0?'Normal':i)+'</button>';}).join('');
+  showTTT(0);
+}
+buildTTTNav();
+
+// ═══ QUIZ ENGINE ═══
+const QD={
+  basics:[
+    {q:'Normal arterial pH range is:',o:['6.9–7.2','7.25–7.35','7.35–7.45','7.45–7.55'],a:2,e:'Normal arterial pH is 7.35–7.45. Below 7.35 = acidosis; above 7.45 = alkalosis.'},
+    {q:'Severe acidosis primarily depresses which system?',o:['Cardiovascular','Renal','CNS (Central Nervous System)','Respiratory'],a:2,e:'Acidosis depresses the CNS via ↓ synaptic transmission, causing decreased excitability, coma, and death.'},
+    {q:'Tetany and muscle spasms are effects of:',o:['Acidosis','Normal pH','Alkalosis','Hyperkalemia'],a:2,e:'Alkalosis causes CNS over-excitability → nervousness, tetany, convulsions, and death.'},
+    {q:'pH of 7.28 indicates:',o:['Normal','Alkalosis','Acidosis','Cannot determine'],a:2,e:'pH 7.28 < 7.35, therefore acidosis.'},
+    {q:'Normal pH is essential for enzyme activity. At what pH is enzyme activity OPTIMAL?',o:['7.0','7.35','7.4','7.45'],a:2,e:'Enzyme activity peaks at pH 7.4 (normal blood pH). Deviations cause enzyme dysfunction.'},
+  ],
+  defense:[
+    {q:'First line of defense against pH change:',o:['Kidneys','Lungs','Chemical Buffers','Liver'],a:2,e:'Chemical buffers act within seconds — the fastest 1st line response.'},
+    {q:'Respiratory system responds within:',o:['Seconds','1–3 minutes','Hours','Days'],a:1,e:'The respiratory system responds within 1–3 minutes.'},
+    {q:'Most powerful mechanism for acid-base regulation:',o:['Buffers','Lungs','Kidneys','Heart'],a:2,e:'The kidneys are most powerful, though slowest (hours to days).'},
+    {q:'Respiratory system eliminates:',o:['Fixed acids','H⁺ directly','CO₂ (volatile acid)','HCO₃⁻'],a:2,e:'The lungs eliminate CO₂ (carbonic acid, a volatile acid) through ventilation.'},
+    {q:'Which system handles fixed (non-volatile) acids?',o:['Buffers','Lungs','Both','Kidneys only'],a:3,e:'Only kidneys can eliminate fixed acids — lungs and buffers cannot.'},
+  ],
+  buffers:[
+    {q:'Most important buffer system in blood:',o:['Phosphate','Protein','Bicarbonate','Ammonia'],a:2,e:'Bicarbonate buffer (H₂CO₃ + NaHCO₃) is most important, regulated by both lungs and kidneys.'},
+    {q:'Phosphate buffer mainly acts in:',o:['Plasma only','Renal tubular & intracellular fluid','Lung tissue','Cardiac muscle'],a:1,e:'Phosphate buffer acts in renal tubular and intracellular fluid.'},
+    {q:'Hemoglobin is part of which buffer?',o:['Bicarbonate','Phosphate','Protein','Ammonia'],a:2,e:'Hemoglobin is a plasma protein — part of the protein buffer system.'},
+    {q:'A buffer is a mixture of:',o:['Two strong acids','Strong acid + strong base','Weak acid + salt of its base','Two weak bases'],a:2,e:'A buffer = weak acid + salt of its conjugate base.'},
+    {q:'Normal HCO₃⁻ : CO₂ ratio:',o:['10:1','20:1','30:1','5:1'],a:1,e:'20:1 ratio gives the normal pH of 7.4 by Henderson-Hasselbalch.'},
+  ],
+  equation:[
+    {q:'pK value in Henderson-Hasselbalch for blood:',o:['5.1','6.1','7.1','8.1'],a:1,e:'pK = 6.1 (carbonic acid dissociation constant).'},
+    {q:'pH = 6.1 + log(24/1.2) equals:',o:['7.0','7.2','7.4','7.6'],a:2,e:'log(20) ≈ 1.3; 6.1 + 1.3 = 7.4.'},
+    {q:'H₂CO₃ concentration equals:',o:['0.03 × pH','0.03 × PaCO₂','0.3 × PaCO₂','PaCO₂ / 0.03'],a:1,e:'H₂CO₃ = 0.03 × PaCO₂ (CO₂ solubility coefficient).'},
+    {q:'If HCO₃⁻ = 18, PaCO₂ = 40, pH is approximately:',o:['7.1','7.28','7.35','7.4'],a:1,e:'pH = 6.1 + log(18/1.2) = 6.1 + log(15) ≈ 7.28 (acidosis).'},
+    {q:'Increasing HCO₃⁻ does what to pH?',o:['Decreases','No effect','Increases','Depends on CO₂ alone'],a:2,e:'↑ HCO₃⁻ raises the ratio → ↑ log → ↑ pH (alkalosis).'},
+  ],
+  dist:[
+    {q:'In Respiratory Acidosis, PaCO₂ is:',o:['< 35 mmHg','35–45 mmHg (Normal)',"> 45 mmHg",'Variable'],a:2,e:'CO₂ retention (> 45 mmHg) causes pH to fall → Respiratory Acidosis. Caused by hypoventilation (COPD, opioids, neuromuscular disease).'},
+    {q:'Which is the MOST COMMON cause of Respiratory Alkalosis?',o:['COPD','Anxiety / hyperventilation','Diarrhea','Vomiting'],a:1,e:'Anxiety and panic attacks are the most common cause of hyperventilation → CO₂ washout → Respiratory Alkalosis.'},
+    {q:'Primary change in Metabolic Acidosis:',o:['↑ PaCO₂','↓ PaCO₂','↑ HCO₃⁻','↓ HCO₃⁻'],a:3,e:'Metabolic acidosis = primary ↓ HCO₃⁻ (< 22 mEq/L) from acid accumulation or HCO₃⁻ loss.'},
+    {q:'Diarrhea causes which acid-base disorder?',o:['Metabolic Alkalosis','Respiratory Acidosis','Metabolic Acidosis','Respiratory Alkalosis'],a:2,e:'Diarrhea causes loss of HCO₃⁻ from the GI tract → Normal AG Metabolic Acidosis (hyperchloremic).'},
+    {q:'Vomiting causes which acid-base disorder?',o:['Metabolic Acidosis','Respiratory Alkalosis','Metabolic Alkalosis','Respiratory Acidosis'],a:2,e:'Vomiting causes loss of HCl → loss of H⁺ → HCO₃⁻ rises → Metabolic Alkalosis, Uncompensated.'},
+    {q:'Which cause produces RESPIRATORY ACIDOSIS?',o:['Anxiety / panic attack','COPD with CO₂ retention','Diabetic ketoacidosis','Prolonged vomiting'],a:1,e:'COPD causes CO₂ retention (hypoventilation) → PaCO₂ rises → Respiratory Acidosis.'},
+    {q:'Diuretic therapy (furosemide) typically causes:',o:['Metabolic Acidosis','Respiratory Acidosis','Respiratory Alkalosis','Metabolic Alkalosis'],a:3,e:'Loop diuretics cause loss of K⁺ and H⁺ from the kidneys → HCO₃⁻ rises → Metabolic Alkalosis.'},
+    {q:'Compensation for Respiratory Alkalosis is performed by:',o:['Kidneys retaining HCO₃⁻','Kidneys excreting HCO₃⁻','Hyperventilation','Hypoventilation'],a:1,e:'In Respiratory Alkalosis, kidneys compensate by excreting HCO₃⁻ to lower pH back toward normal.'},
+    {q:'Which sign is SPECIFIC to alkalosis?',o:['CNS depression','Kussmaul breathing','Tetany and muscle spasms','Hyperkalemia'],a:2,e:'Alkalosis causes CNS over-excitability → tetany, muscle spasms (Chvostek sign), convulsions. Kussmaul breathing occurs in metabolic acidosis.'},
+    {q:'Hyperkalemia is associated with which acid-base state?',o:['Alkalosis','Normal pH','Acidosis','Respiratory Alkalosis only'],a:2,e:'Acidosis causes H⁺ to shift INTO cells, so K⁺ shifts OUT → hyperkalemia. Alkalosis causes the opposite (hypokalemia).'},
+  ],
+  comp:[
+    {q:'Fully compensated disorder means pH is:',o:['< 7.35','7.35–7.45 (normal)','> 7.45','< 7.0'],a:1,e:'Full compensation returns pH to the normal range (7.35–7.45) while the primary abnormality persists.'},
+    {q:'Partial compensation means:',o:['pH is normal','pH is still abnormal but moving toward normal','No compensation occurred','Cause is resolved'],a:1,e:'Partial compensation = compensatory mechanism working but pH not yet normalized.'},
+    {q:'In partially compensated metabolic acidosis, PaCO₂:',o:['Rises above 45','Stays normal','Falls below 35','Becomes zero'],a:2,e:'Lungs hyperventilate to blow off CO₂ (↓ PaCO₂) to partially compensate for metabolic acidosis.'},
+    {q:'Fully compensated respiratory alkalosis — pH is at:',o:['< 7.35','7.35','7.40','7.45'],a:3,e:'Full compensation normalizes pH to 7.45 (upper normal). CO₂ still low; HCO₃⁻ compensatorily low.'},
+    {q:'Which organ compensates for respiratory acidosis?',o:['Liver','Lungs','Kidneys','Spleen'],a:2,e:'Kidneys compensate for respiratory acidosis by retaining HCO₃⁻.'},
+  ],
+  ag:[
+    {q:'Normal Anion Gap:',o:['1–5','9–14','14–20','20–30'],a:1,e:'Normal AG = 9–14 mEq/L.'},
+    {q:'AG = 140 − (105 + 24) equals:',o:['9','11','14','19'],a:1,e:'140 − 129 = 11, within normal range.'},
+    {q:'Which cause has HIGH anion gap metabolic acidosis?',o:['Diarrhea','Renal tubular acidosis','Diabetic ketoacidosis','NH₄Cl ingestion'],a:2,e:'DKA is in SLAD (Salicylate, Lactic, Alcoholic, Diabetic) — all cause high AG acidosis.'},
+    {q:'Diarrhea causes which type of metabolic acidosis?',o:['High AG','Normal AG','Mixed','None'],a:1,e:'GI loss of HCO₃⁻ → normal (hyperchloremic) AG metabolic acidosis.'},
+    {q:'AG > 14 most likely represents:',o:['Respiratory acidosis','Normal variation','Metabolic alkalosis','Metabolic acidosis'],a:3,e:'AG > 14 = metabolic acidosis from unmeasured anions (ketones, lactate, salicylates).'},
+  ],
+  be:[
+    {q:'Normal Base Excess range:',o:['−5 to +5','−2 to +2','0 to +4','−10 to 0'],a:1,e:'Normal BE = −2 to +2 mEq/L.'},
+    {q:'BE of −6 mEq/L indicates:',o:['Normal','Metabolic Alkalosis','Metabolic Acidosis','Respiratory Acidosis'],a:2,e:'Negative BE (< −2) = base deficit = Metabolic Acidosis.'},
+    {q:'Treatment for negative base excess:',o:['NH₄Cl','IV NaHCO₃','Furosemide','O₂ only'],a:1,e:'Metabolic acidosis from base deficit → IV NaHCO₃.'},
+    {q:'BE of +5 mEq/L indicates:',o:['Metabolic Acidosis','Respiratory Alkalosis','Normal','Metabolic Alkalosis'],a:3,e:'Positive BE (> +2) = base excess = Metabolic Alkalosis.'},
+    {q:'Treatment for positive base excess:',o:['NaHCO₃','NH₄Cl','Normal saline','Insulin'],a:1,e:'Metabolic alkalosis → ammonium chloride (NH₄Cl).'},
+  ],
+};
+
+function renderQuiz(cid,key){
+  var allQs=QD[key].slice();
+  for(var ii=allQs.length-1;ii>0;ii--){var jj=Math.floor(Math.random()*(ii+1));var tmp=allQs[ii];allQs[ii]=allQs[jj];allQs[jj]=tmp;}
+  var qIdx=0,score=0;
+  function renderQ(){
+    var q=allQs[qIdx];
+    var el=document.getElementById(cid);
+    if(!el)return;
+    var ca=q.a;
+    var optsHtml='';
+    for(var oi=0;oi<q.o.length;oi++){
+      optsHtml+='<button class="q-opt" data-oi="'+oi+'" data-ca="'+ca+'" data-exp="'+encodeURIComponent(q.e)+'" data-fid="qfb_'+cid+'_'+qIdx+'">'+q.o[oi]+'</button>';
+    }
+    el.innerHTML='<div class="q-txt">'+(qIdx+1)+'. '+q.q+'</div>'+
+      '<div class="q-opts">'+optsHtml+'</div>'+
+      '<div class="q-fb" id="qfb_'+cid+'_'+qIdx+'"></div>'+
+      '<div class="q-nav"><span class="q-sc" id="qsc_'+cid+'">Score: '+score+'/'+allQs.length+'</span>'+
+      '<span class="q-pg">'+(qIdx+1)+' / '+allQs.length+'</span></div>';
+    var done=false;
+    var btns=el.querySelectorAll('.q-opt');
+    btns.forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(done)return;done=true;
+        var chosen=parseInt(this.getAttribute('data-oi'));
+        var correct=parseInt(this.getAttribute('data-ca'));
+        var exp=decodeURIComponent(this.getAttribute('data-exp'));
+        var fbId=this.getAttribute('data-fid');
+        var isRight=(chosen===correct);
+        if(isRight)score++;
+        btns.forEach(function(b,j){b.disabled=true;if(j===correct)b.classList.add('ok');else if(j===chosen&&!isRight)b.classList.add('no');});
+        var fbEl=document.getElementById(fbId);
+        if(fbEl){fbEl.textContent=(isRight?'Correct! ':'Incorrect. ')+exp;fbEl.className='q-fb show '+(isRight?'cfb':'wfb');}
+        var scEl=document.getElementById('qsc_'+cid);
+        if(scEl)scEl.textContent='Score: '+score+'/'+allQs.length;
+        setTimeout(function(){qIdx=(qIdx+1)%allQs.length;if(qIdx===0){for(var a=allQs.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=allQs[a];allQs[a]=allQs[b];allQs[b]=t;}}renderQ();},2200);
+      });
+    });
+  }
+  renderQ();
+}
+renderQuiz('qz-basics','basics');
+renderQuiz('qz-defense','defense');
+renderQuiz('qz-buffers','buffers');
+renderQuiz('qz-equation','equation');
+renderQuiz('qz-dist','dist');
+renderQuiz('qz-comp','comp');
+renderQuiz('qz-ag','ag');
+renderQuiz('qz-be','be');
+
+// ═══ PRACTICE CASES ═══
+const PCASES=[
+  {n:1,ph:7.6,co2:31,hco3:25,ans:'Respiratory Alkalosis — Uncompensated',
+   explain:'pH > 7.45 → Alkalosis. CO₂ < 35 → the lung is the culprit (respiratory). HCO₃⁻ 25 = normal (no renal compensation yet). Diagnosis: Respiratory Alkalosis, Uncompensated.',
+   grid:{ph:2,co2:2,hco3:1}},
+  {n:2,ph:7.5,co2:40,hco3:34,ans:'Metabolic Alkalosis — Uncompensated',
+   explain:'pH > 7.45 → Alkalosis. CO₂ 40 = normal → respiratory not the cause. HCO₃⁻ > 26 → the kidney/metabolic is the culprit. Diagnosis: Metabolic Alkalosis, Uncompensated.',
+   grid:{ph:2,co2:1,hco3:2}},
+  {n:3,ph:7.10,co2:70,hco3:24,ans:'Respiratory Acidosis — Uncompensated',
+   explain:'pH < 7.35 → Acidosis. CO₂ > 45 (severely elevated) → respiratory cause. HCO₃⁻ 24 = normal → no renal compensation. Diagnosis: Respiratory Acidosis, Uncompensated.',
+   grid:{ph:0,co2:0,hco3:1}},
+  {n:4,ph:7.25,co2:60,hco3:29,ans:'Respiratory Acidosis — Partially Compensated',
+   explain:'pH < 7.35 → Acidosis. CO₂ > 45 → respiratory cause (primary). HCO₃⁻ > 26 → kidneys are retaining HCO₃⁻ to help, but pH is still abnormal. Diagnosis: Respiratory Acidosis, Partially Compensated.',
+   grid:{ph:0,co2:0,hco3:2}},
+  {n:5,ph:7.3,co2:68,hco3:28,ans:'Respiratory Acidosis — Partially Compensated',
+   explain:'pH < 7.35 → Acidosis. CO₂ > 45 → primary respiratory problem. HCO₃⁻ > 26 → renal compensation underway, but pH still acidotic. Diagnosis: Respiratory Acidosis, Partially Compensated.',
+   grid:{ph:0,co2:0,hco3:2}},
+  {n:6,ph:7.35,co2:72,hco3:38,ans:'Respiratory Acidosis — Fully Compensated',
+   explain:'pH 7.35 = low-normal (7.35–7.40). CO₂ > 45 → primary respiratory problem still present. HCO₃⁻ >> 26 → massive renal compensation restored pH to normal. Diagnosis: Respiratory Acidosis, Fully Compensated.',
+   grid:{ph:1,co2:0,hco3:2}},
+  {n:7,ph:7.35,co2:27,hco3:19,ans:'Metabolic Acidosis — Fully Compensated',
+   explain:'pH 7.35 = low-normal. CO₂ < 35 → lungs hyperventilating (respiratory compensation). HCO₃⁻ < 22 → primary metabolic problem. pH corrected to 7.35. Diagnosis: Metabolic Acidosis, Fully Compensated.',
+   grid:{ph:1,co2:2,hco3:0}},
+];
+
+function buildPCases(){
+  var wrap=document.getElementById('practice-cases');
+  if(!wrap)return;
+  var html2='';
+  for(var ci=0;ci<PCASES.length;ci++){
+    var c=PCASES[ci];
+    var phC=c.grid.ph;var co2C=c.grid.co2;var hco3C=c.grid.hco3;
+    function cellCls(r,col,phCC,co2CC,hco3CC){
+      var correct=(r===0?phCC:r===1?co2CC:hco3CC);
+      if(col===correct){if(correct===0)return 'tc hl-r';if(correct===2)return 'tc hl-b';return 'tc hl';}
+      return 'tc';
+    }
+    var ph0=cellCls(0,0,phC,co2C,hco3C),ph1=cellCls(0,1,phC,co2C,hco3C);
+    var ph3=cellCls(0,3,phC,co2C,hco3C),ph2=cellCls(0,2,phC,co2C,hco3C);
+    var c0=cellCls(1,0,phC,co2C,hco3C),c1=cellCls(1,1,phC,co2C,hco3C),c2=cellCls(1,2,phC,co2C,hco3C);
+    var h0=cellCls(2,0,phC,co2C,hco3C),h1=cellCls(2,1,phC,co2C,hco3C),h2=cellCls(2,2,phC,co2C,hco3C);
+    var gridHtml='<div class="ttt-wrap" style="margin-top:.75rem"><table class="ttt"><thead><tr>'+
+      '<th style="text-align:left">Parameter</th><th>Acidosis</th>'+
+      '<th>Normal 7.35-7.40</th><th>Normal 7.40-7.45</th><th>Alkalosis</th></tr></thead><tbody>'+
+      '<tr><td class="rl">pH</td>'+
+      '<td class="'+ph0+'">'+(phC===0?'<strong>'+c.ph+'</strong>':'')+'&lt;7.35</td>'+
+      '<td class="'+ph1+'">'+(phC===1?'<strong>'+c.ph+'</strong>':'')+'7.35-7.40</td>'+
+      '<td class="'+ph3+'">'+(phC===3?'<strong>'+c.ph+'</strong>':'')+'7.40-7.45</td>'+
+      '<td class="'+ph2+'">'+(phC===2?'<strong>'+c.ph+'</strong>':'')+'&gt;7.45</td></tr>'+
+      '<tr><td class="rl">PaCO2</td>'+
+      '<td class="'+c0+'">'+(co2C===0?'<strong>'+c.co2+' mmHg</strong>':'')+'&gt;45</td>'+
+      '<td class="'+c1+'" colspan="2">'+(co2C===1?'<strong>'+c.co2+' mmHg</strong>':'')+'35-45</td>'+
+      '<td class="'+c2+'">'+(co2C===2?'<strong>'+c.co2+' mmHg</strong>':'')+'&lt;35</td></tr>'+
+      '<tr><td class="rl">HCO3-</td>'+
+      '<td class="'+h0+'">'+(hco3C===0?'<strong>'+c.hco3+' mEq/L</strong>':'')+'&lt;22</td>'+
+      '<td class="'+h1+'" colspan="2">'+(hco3C===1?'<strong>'+c.hco3+' mEq/L</strong>':'')+'22-26</td>'+
+      '<td class="'+h2+'">'+(hco3C===2?'<strong>'+c.hco3+' mEq/L</strong>':'')+'&gt;26</td></tr>'+
+      '</tbody></table></div>';
+    html2+='<div class="card" style="border-left:4px solid var(--teal2)">'+
+      '<span class="badge b-teal">Case '+c.n+'</span>'+
+      '<h3 style="margin:.25rem 0 .75rem">Measurement of Arterial Blood Gas</h3>'+
+      '<div style="display:flex;gap:.65rem;flex-wrap:wrap;margin-bottom:.75rem">'+
+      '<div class="cv-chip"><div class="cv-n">pH</div><div class="cv-v">'+c.ph+'</div></div>'+
+      '<div class="cv-chip"><div class="cv-n">pCO2</div><div class="cv-v">'+c.co2+'</div><div class="cv-u">mmHg</div></div>'+
+      '<div class="cv-chip"><div class="cv-n">HCO3-</div><div class="cv-v">'+c.hco3+'</div><div class="cv-u">mmol/L</div></div></div>'+
+      '<p style="color:var(--muted);font-weight:700;font-size:.86rem;margin-bottom:.5rem">What is your assessment?</p>'+
+      gridHtml+
+      '<div id="pc-ans-'+c.n+'" style="display:none;margin-top:.85rem;background:var(--grn-lt);border:1px solid #6ee7b7;border-radius:8px;padding:.85rem">'+
+      '<div style="font-weight:800;color:var(--grn);font-size:.95rem;margin-bottom:.3rem">&#10003; '+c.ans+'</div>'+
+      '<div style="color:var(--muted);font-size:.84rem;line-height:1.6">'+c.explain+'</div></div>'+
+      '<button class="btn btn-ghost" style="margin-top:.75rem;font-size:.8rem;padding:.4rem 1rem" onclick="togglePCA('+c.n+',this)">Show Answer</button>'+
+      '</div>';
+  }
+  wrap.innerHTML=html2;
+}
+function togglePCA(n,btn){
+  var el=document.getElementById('pc-ans-'+n);
+  if(el.style.display==='none'||el.style.display===''){el.style.display='block';btn.textContent='Hide Answer';}
+  else{el.style.display='none';btn.textContent='Show Answer';}
+}
+buildPCases();
+
+// ═══ GAME ENGINE ═══
+const CASES=[
+  // ── Original clinical cases (updated pH col mapping) ──
+  {s:'55-year-old COPD patient with CO₂ retention and confusion.',ph:7.26,co2:62,hco3:26,a:[0,0,1],dis:'Respiratory Acidosis',comp:'Uncompensated',e:'pH < 7.35 (Acidosis column), CO₂ > 45 (Acidosis column), HCO₃⁻ 22–26 normal → Respiratory Acidosis, Uncompensated.'},
+  {s:'Diabetic patient in DKA with deep Kussmaul breathing.',ph:7.18,co2:22,hco3:8,a:[0,2,0],dis:'Metabolic Acidosis',comp:'Partially Compensated',e:'pH < 7.35, HCO₃⁻ very low (< 22), CO₂ < 35 (lungs compensating) → Metabolic Acidosis, Partially Compensated.'},
+  {s:'Anxious patient hyperventilating before surgery.',ph:7.52,co2:28,hco3:24,a:[2,2,1],dis:'Respiratory Alkalosis',comp:'Uncompensated',e:'pH > 7.45, CO₂ < 35, HCO₃⁻ normal → Respiratory Alkalosis, Uncompensated.'},
+  {s:'Patient with prolonged vomiting and NG suction.',ph:7.50,co2:42,hco3:32,a:[2,1,2],dis:'Metabolic Alkalosis',comp:'Uncompensated',e:'pH > 7.45, CO₂ 35–45 normal, HCO₃⁻ > 26 → Metabolic Alkalosis, Uncompensated.'},
+  {s:'Chronic CO₂ retainer — pH normalized after renal compensation.',ph:7.35,co2:58,hco3:30,a:[1,0,2],dis:'Respiratory Acidosis',comp:'Fully Compensated',e:'pH 7.35 (low-normal 7.35–7.40), CO₂ > 45, HCO₃⁻ > 26 → Respiratory Acidosis, Fully Compensated.'},
+  {s:'Patient with chronic diarrhea and renal tubular acidosis.',ph:7.36,co2:30,hco3:17,a:[1,2,0],dis:'Metabolic Acidosis',comp:'Fully Compensated',e:'pH 7.36 (low-normal 7.35–7.40), CO₂ < 35, HCO₃⁻ < 22 → Metabolic Acidosis, Fully Compensated.'},
+  {s:'Mountain climber at altitude with acute hypoxia.',ph:7.48,co2:30,hco3:18,a:[2,2,0],dis:'Respiratory Alkalosis',comp:'Partially Compensated',e:'pH > 7.45, CO₂ < 35 (primary), HCO₃⁻ < 22 (kidneys compensating) → Respiratory Alkalosis, Partially Compensated.'},
+  {s:'Patient on diuretics — pH normalised to 7.45.',ph:7.45,co2:52,hco3:34,a:[3,0,2],dis:'Metabolic Alkalosis',comp:'Fully Compensated',e:'pH 7.45 (high-normal 7.40–7.45), CO₂ > 45 (respiratory compensation), HCO₃⁻ > 26 → Metabolic Alkalosis, Fully Compensated.'},
+  {s:'Salicylate overdose with rapid breathing and altered mental status.',ph:7.22,co2:26,hco3:10,a:[0,2,0],dis:'Metabolic Acidosis',comp:'Partially Compensated',e:'pH < 7.35, HCO₃⁻ < 22, CO₂ < 35 (lungs hyperventilating) → Metabolic Acidosis, Partially Compensated.'},
+  {s:'ICU patient with gram-negative sepsis and hypoventilation.',ph:7.30,co2:50,hco3:24,a:[0,0,1],dis:'Respiratory Acidosis',comp:'Uncompensated',e:'pH < 7.35, CO₂ > 45, HCO₃⁻ normal → Respiratory Acidosis, Uncompensated.'},
+  {s:'Elderly patient with pneumonia — infection-driven tachypnea.',ph:7.46,co2:32,hco3:23,a:[2,2,1],dis:'Respiratory Alkalosis',comp:'Uncompensated',e:'pH > 7.45, CO₂ < 35, HCO₃⁻ normal → Respiratory Alkalosis, Uncompensated.'},
+  {s:'Alcoholic patient post-binge with lactic acidosis.',ph:7.32,co2:24,hco3:12,a:[0,2,0],dis:'Metabolic Acidosis',comp:'Partially Compensated',e:'pH < 7.35, HCO₃⁻ < 22, CO₂ < 35 (hyperventilation compensation) → Metabolic Acidosis, Partially Compensated.'},
+  {s:'Asthma patient with fatigue — chronic CO₂ retention with renal compensation.',ph:7.38,co2:55,hco3:31,a:[1,0,2],dis:'Respiratory Acidosis',comp:'Fully Compensated',e:'pH 7.38 (low-normal 7.35–7.40), CO₂ > 45, HCO₃⁻ > 26 → Respiratory Acidosis, Fully Compensated.'},
+  // ── Lecture PDF Practice Cases (Dr. El-dosoky) ──
+  {s:'[Lecture Case 1] pH 7.6, pCO₂ 31 mmHg, HCO₃⁻ 25 mmol/L',ph:7.6,co2:31,hco3:25,a:[2,2,1],dis:'Respiratory Alkalosis',comp:'Uncompensated',e:'pH > 7.45 (alkalosis), CO₂ < 35 (primary — hyperventilation), HCO₃⁻ 25 normal → Respiratory Alkalosis, Uncompensated.'},
+  {s:'[Lecture Case 2] pH 7.5, pCO₂ 40 mmHg, HCO₃⁻ 34 mmol/L',ph:7.5,co2:40,hco3:34,a:[2,1,2],dis:'Metabolic Alkalosis',comp:'Uncompensated',e:'pH > 7.45, CO₂ 40 (normal 35–45), HCO₃⁻ > 26 (primary) → Metabolic Alkalosis, Uncompensated.'},
+  {s:'[Lecture Case 3] pH 7.10, pCO₂ 70 mmHg, HCO₃⁻ 24 mmol/L',ph:7.10,co2:70,hco3:24,a:[0,0,1],dis:'Respiratory Acidosis',comp:'Uncompensated',e:'pH < 7.35 severely acidotic, CO₂ > 45 markedly elevated (primary — severe hypoventilation), HCO₃⁻ 24 normal → Respiratory Acidosis, Uncompensated.'},
+  {s:'[Lecture Case 4] pH 7.25, pCO₂ 60 mmHg, HCO₃⁻ 29 mmol/L',ph:7.25,co2:60,hco3:29,a:[0,0,2],dis:'Respiratory Acidosis',comp:'Partially Compensated',e:'pH < 7.35 (acidosis), CO₂ > 45 (primary), HCO₃⁻ > 26 (kidneys retaining HCO₃⁻ to compensate, pH not yet normal) → Respiratory Acidosis, Partially Compensated.'},
+  {s:'[Lecture Case 5] pH 7.3, pCO₂ 68 mmHg, HCO₃⁻ 28 mmol/L',ph:7.3,co2:68,hco3:28,a:[0,0,2],dis:'Respiratory Acidosis',comp:'Partially Compensated',e:'pH < 7.35, CO₂ > 45 (primary), HCO₃⁻ > 26 (renal compensation begun, pH still acidotic) → Respiratory Acidosis, Partially Compensated.'},
+  {s:'[Lecture Case 6] pH 7.35, pCO₂ 72 mmHg, HCO₃⁻ 38 mmol/L',ph:7.35,co2:72,hco3:38,a:[1,0,2],dis:'Respiratory Acidosis',comp:'Fully Compensated',e:'pH 7.35 (low-normal, fully corrected), CO₂ > 45 (primary still present), HCO₃⁻ > 26 (massive renal retention) → Respiratory Acidosis, Fully Compensated.'},
+  {s:'[Lecture Case 7] pH 7.35, pCO₂ 27 mmHg, HCO₃⁻ 19 mmol/L',ph:7.35,co2:27,hco3:19,a:[1,2,0],dis:'Metabolic Acidosis',comp:'Fully Compensated',e:'pH 7.35 (low-normal), CO₂ < 35 (respiratory compensation — hyperventilation), HCO₃⁻ < 22 (primary) → Metabolic Acidosis, Fully Compensated.'},
+];
+
+var G={cases:[],idx:0,score:0,streak:0,best:0,ph:null,co2:null,hco3:null,dis:null,comp:null,timer:null,tl:180,t0:0,total:0,count:0,submitted:false};
+
+function startGame(){
+  document.getElementById('g-start').classList.add('hidden');
+  document.getElementById('g-play').classList.add('visible');
+  G.cases=CASES.slice().sort(function(){return Math.random()-.5;}).slice(0,10);
+  G.idx=0;G.score=0;G.streak=0;G.best=0;G.total=0;G.count=0;
+  loadCase();
+}
+
+function loadCase(){
+  var c=G.cases[G.idx];
+  G.ph=null;G.co2=null;G.hco3=null;G.dis=null;G.comp=null;G.submitted=false;
+  document.getElementById('g-cnum').textContent=G.idx+1;
+  document.getElementById('g-score').textContent=G.score;
+  document.getElementById('g-streak').textContent=G.streak;
+  document.getElementById('g-scen').textContent=c.s;
+  document.getElementById('g-vals').innerHTML=
+    '<div class="cv-chip"><div class="cv-n">pH</div><div class="cv-v">'+c.ph+'</div></div>'+
+    '<div class="cv-chip"><div class="cv-n">PaCO2</div><div class="cv-v">'+c.co2+'</div><div class="cv-u">mmHg</div></div>'+
+    '<div class="cv-chip"><div class="cv-n">HCO3-</div><div class="cv-v">'+c.hco3+'</div><div class="cv-u">mEq/L</div></div>';
+  var cells=['G00','G01','G01b','G02','G10','G11','G12','G20','G21','G22'];
+  cells.forEach(function(id){var e=document.getElementById(id);if(e){e.className='gc';e.style.pointerEvents='';}});
+  document.querySelectorAll('.db').forEach(function(b){b.className='db';b.disabled=false;});
+  document.getElementById('g-fb').className='g-fb';
+  document.getElementById('g-sub').classList.remove('hidden');
+  document.getElementById('g-nxt').classList.add('hidden');
+  startTimer();
+}
+
+function startTimer(){
+  clearInterval(G.timer);G.tl=180;G.t0=Date.now();
+  document.getElementById('g-timer').textContent=180;
+  document.getElementById('g-tb').style.width='100%';
+  G.timer=setInterval(function(){
+    G.tl--;
+    document.getElementById('g-timer').textContent=G.tl;
+    document.getElementById('g-tb').style.width=(G.tl/180*100)+'%';
+    if(G.tl<=0){clearInterval(G.timer);doSubmit(true);}
+  },1000);
+}
+
+function pickCell(row,col){
+  if(G.submitted)return;
+  if(row==='ph'){
+    ['G00','G01','G01b','G02'].forEach(function(id){var e=document.getElementById(id);if(e)e.className='gc';});
+    var eid=(col===3)?'G01b':'G0'+col;
+    var e=document.getElementById(eid);if(e)e.className='gc sel';
+  } else {
+    var ri=(row==='co2')?1:2;
+    for(var c=0;c<3;c++){var e2=document.getElementById('G'+ri+c);if(e2)e2.className='gc';}
+    document.getElementById('G'+ri+col).className='gc sel';
+  }
+  G[row]=col;
+}
+
+function setDis(d,btn){
+  if(G.submitted)return;
+  G.dis=d;
+  document.querySelectorAll('#dis-row .db').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+function setComp(c,btn){
+  if(G.submitted)return;
+  G.comp=c;
+  document.querySelectorAll('#comp-row .db').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+
+function doSubmit(auto){
+  if(G.submitted)return;
+  if(!auto){
+    var miss=[];
+    if(G.ph===null)miss.push('pH row');
+    if(G.co2===null)miss.push('PaCO2 row');
+    if(G.hco3===null)miss.push('HCO3 row');
+    if(G.dis===null)miss.push('Disorder');
+    if(G.comp===null)miss.push('Compensation status');
+    if(miss.length>0){
+      var fb2=document.getElementById('g-fb');
+      fb2.innerHTML='<strong>Please complete: </strong>'+miss.join(', ');
+      fb2.className='g-fb show warnfb';
+      setTimeout(function(){if(!G.submitted)fb2.className='g-fb';},2500);
+      return;
+    }
+  }
+  G.submitted=true;clearInterval(G.timer);
+  G.total+=Math.round((Date.now()-G.t0)/1000);G.count++;
+  var c=G.cases[G.idx];
+  var phMap=[{id:'G00',v:0},{id:'G01',v:1},{id:'G01b',v:3},{id:'G02',v:2}];
+  var rowSels=[G.ph,G.co2,G.hco3];
+  var rowCCs=[c.a[0],c.a[1],c.a[2]];
+  var gs=0;
+  // Reveal pH row
+  var phCorrect=false;
+  phMap.forEach(function(pm){
+    var e=document.getElementById(pm.id);if(!e)return;
+    e.style.pointerEvents='none';
+    if(pm.v===rowCCs[0]&&rowSels[0]===rowCCs[0]){e.className='gc ok-c';phCorrect=true;}
+    else if(pm.v===rowCCs[0]&&rowSels[0]!==rowCCs[0]){e.className='gc mis';}
+    else if(pm.v===rowSels[0]&&rowSels[0]!==rowCCs[0]){e.className='gc no-c';}
+  });
+  if(phCorrect)gs++;
+  // Reveal CO2 and HCO3 rows
+  for(var ri=1;ri<3;ri++){
+    for(var col=0;col<3;col++){
+      var e3=document.getElementById('G'+ri+col);if(!e3)continue;
+      e3.style.pointerEvents='none';
+      if(col===rowCCs[ri]&&rowSels[ri]===rowCCs[ri]){e3.className='gc ok-c';gs++;}
+      else if(col===rowCCs[ri]&&rowSels[ri]!==rowCCs[ri]){e3.className='gc mis';}
+      else if(col===rowSels[ri]&&rowSels[ri]!==rowCCs[ri]){e3.className='gc no-c';}
+    }
+  }
+  var dok=G.dis===c.dis,cok=G.comp===c.comp;
+  document.querySelectorAll('#dis-row .db').forEach(function(b){
+    if(b.textContent.trim()===c.dis)b.classList.add('ok-d');
+    else if(b.textContent.trim()===G.dis&&!dok)b.classList.add('no-d');
+    b.disabled=true;
+  });
+  document.querySelectorAll('#comp-row .db').forEach(function(b){
+    if(b.textContent.trim()===c.comp)b.classList.add('ok-d');
+    else if(b.textContent.trim()===G.comp&&!cok)b.classList.add('no-d');
+    b.disabled=true;
+  });
+  var win=gs===3&&dok&&cok;
+  if(win){G.score++;G.streak++;if(G.streak>G.best)G.best=G.streak;}else{G.streak=0;}
+  document.getElementById('g-score').textContent=G.score;
+  document.getElementById('g-streak').textContent=G.streak;
+  var phColN=['<7.35','7.35-7.40','Alkalosis','>7.45','7.40-7.45'];
+  var sColN=['Acidosis','Normal','Alkalosis'];
+  var rowN=['pH','PaCO2','HCO3-'];
+  var rowHtml='';
+  rowSels.forEach(function(sel,ri){
+    var cc=rowCCs[ri];
+    var nms=(ri===0)?['<7.35','7.35-7.40','Alkalosis(>7.45)','7.40-7.45']:sColN;
+    if(sel===cc){rowHtml+='<div style="color:var(--grn);font-size:.82rem;margin:.1rem 0">&#10003; '+rowN[ri]+': Correct</div>';}
+    else{
+      var selN=(sel!==null)?(nms[sel]||'?'):'Not selected';
+      var ccN=nms[cc]||'?';
+      rowHtml+='<div style="color:var(--red);font-size:.82rem;margin:.1rem 0">&#10007; '+rowN[ri]+': You chose <em>'+selN+'</em> &rarr; Correct: <strong>'+ccN+'</strong></div>';
+    }
+  });
+  var disH=dok?('<span style="color:#047857">&#10003; '+c.dis+'</span>'):('<span style="color:#be123c">&#10007; You: '+( G.dis||'None')+' &rarr; Correct: '+c.dis+'</span>');
+  var compH=cok?('<span style="color:#047857">&#10003; '+c.comp+'</span>'):('<span style="color:#be123c">&#10007; You: '+(G.comp||'None')+' &rarr; Correct: '+c.comp+'</span>');
+  var fb=document.getElementById('g-fb');
+  fb.innerHTML='<div style="font-weight:700;font-size:.95rem;margin-bottom:.5rem">'+(win?'&#127919; Perfect!':'&#10060; Review')+'</div>'+
+    rowHtml+
+    '<div style="font-size:.82rem;margin:.35rem 0"><strong>Disorder:</strong> '+disH+'</div>'+
+    '<div style="font-size:.82rem;margin-bottom:.6rem"><strong>Compensation:</strong> '+compH+'</div>'+
+    '<div style="background:rgba(0,0,0,.04);border-radius:6px;padding:.55rem .75rem;font-size:.84rem;color:#b8c0e0;line-height:1.6"><strong style="color:#f0f2ff">Explanation: </strong>'+c.e+'</div>';
+  fb.className='g-fb show '+(win?'cfb':'wfb');
+  document.getElementById('g-sub').classList.add('hidden');
+  document.getElementById('g-nxt').classList.remove('hidden');
+}
+
+function nextCase(){
+  G.idx++;
+  if(G.idx>=10){showResults();return;}
+  loadCase();
+}
+
+function showResults(){
+  var pct=Math.round(G.score/10*100);
+  document.getElementById('res-sc').textContent=G.score+'/10';
+  document.getElementById('res-lbl').textContent=pct<40?'Keep practicing! Review the content.':pct<70?'Good effort! Review missed areas.':pct<90?'Well done! You know your ABGs!':'Outstanding! Expert-level performance!';
+  document.getElementById('res-cor').textContent=G.score;
+  document.getElementById('res-avg').textContent=(G.count>0?Math.round(G.total/G.count):0)+'s';
+  document.getElementById('res-str').textContent=G.best;
+  document.getElementById('res-pct').textContent=pct+'%';
+  document.getElementById('res-ov').classList.remove('hidden');
+}
+
+function restartGame(){
+  document.getElementById('res-ov').classList.add('hidden');
+  document.getElementById('g-play').classList.remove('visible');
+  document.getElementById('g-start').classList.remove('hidden');
+}
+
+// ═══ WIRE UP GAME BUTTONS ═══
+document.addEventListener('DOMContentLoaded',function(){
+  // Start button
+  document.getElementById('start-btn').addEventListener('click',startGame);
+  // Play again
+  document.getElementById('play-again-btn').addEventListener('click',restartGame);
+  // Grid cells - pH
+  document.getElementById('G00').addEventListener('click',function(){pickCell('ph',0);});
+  document.getElementById('G01').addEventListener('click',function(){pickCell('ph',1);});
+  document.getElementById('G01b').addEventListener('click',function(){pickCell('ph',3);});
+  document.getElementById('G02').addEventListener('click',function(){pickCell('ph',2);});
+  // Grid cells - CO2
+  document.getElementById('G10').addEventListener('click',function(){pickCell('co2',0);});
+  document.getElementById('G11').addEventListener('click',function(){pickCell('co2',1);});
+  document.getElementById('G12').addEventListener('click',function(){pickCell('co2',2);});
+  // Grid cells - HCO3
+  document.getElementById('G20').addEventListener('click',function(){pickCell('hco3',0);});
+  document.getElementById('G21').addEventListener('click',function(){pickCell('hco3',1);});
+  document.getElementById('G22').addEventListener('click',function(){pickCell('hco3',2);});
+  // Disorder buttons
+  document.getElementById('db-ra').addEventListener('click',function(){setDis('Respiratory Acidosis',this);});
+  document.getElementById('db-ralk').addEventListener('click',function(){setDis('Respiratory Alkalosis',this);});
+  document.getElementById('db-ma').addEventListener('click',function(){setDis('Metabolic Acidosis',this);});
+  document.getElementById('db-malk').addEventListener('click',function(){setDis('Metabolic Alkalosis',this);});
+  // Compensation buttons
+  document.getElementById('db-unc').addEventListener('click',function(){setComp('Uncompensated',this);});
+  document.getElementById('db-part').addEventListener('click',function(){setComp('Partially Compensated',this);});
+  document.getElementById('db-full').addEventListener('click',function(){setComp('Fully Compensated',this);});
+  // Submit and Next
+  document.getElementById('g-sub').addEventListener('click',function(){doSubmit(false);});
+  document.getElementById('g-nxt').addEventListener('click',nextCase);
+});
+
+// ═══ ABG CLINICAL CASES ═══
+var ABGCASES=[
+  {
+    n:1,
+    hist:'A 25-year-old man presents with a 2-day history of fever, productive cough, and worsening breathlessness.',
+    exam:'Hot and flushed (39.3°C), using accessory muscles, with consolidation signs in left lower zone. Pulse 104, RR 28, SaO₂ (room air) 89%.',
+    abg:[
+      {p:'pH',v:'7.50',ref:'7.35–7.45',hi:true,lo:false},
+      {p:'H⁺',v:'31.8 nmol/L',ref:'35–45',hi:false,lo:true},
+      {p:'PCO₂',v:'28.1 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'57.8 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'23.9 mmol/L',ref:'22–28',hi:false,lo:false},
+      {p:'Base Excess',v:'−0.5 mmol/L',ref:'−2 to +2',hi:false,lo:false},
+    ],
+    opts:['Uncompensated respiratory acidosis','Uncompensated respiratory alkalosis','Metabolic acidosis','Compensated respiratory alkalosis'],
+    ans:1,
+    diag:'Respiratory Alkalosis — Uncompensated',
+    interp:'pH > 7.45 → Alkalosis. PCO₂ < 35 → Respiratory cause. HCO₃⁻ normal (23.9) → No renal compensation → Uncompensated. Likely cause: hyperventilation from pneumonia driving ↓CO₂. Hypoxia (PO₂ 57.8) confirms acute lung pathology.'
+  },
+  {
+    n:2,
+    hist:'A 34-year-old morbidly obese woman (BMI 49) undergoing preoperative assessment.',
+    exam:'Pulse 88, RR 22, SaO₂ (room air) 95%.',
+    abg:[
+      {p:'pH',v:'7.35',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'H⁺',v:'45 nmol/L',ref:'35–45',hi:false,lo:false},
+      {p:'PCO₂',v:'54.8 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'72.2 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'29 mmol/L',ref:'22–28',hi:true,lo:false},
+      {p:'Base Excess',v:'+3.8 mmol/L',ref:'−2 to +2',hi:true,lo:false},
+    ],
+    opts:['Uncompensated respiratory acidosis','Compensated respiratory acidosis','Metabolic alkalosis','Mixed disorder'],
+    ans:1,
+    diag:'Respiratory Acidosis — Fully Compensated',
+    interp:'PCO₂ > 45 → Primary respiratory acidosis. pH 7.35 → normalised by compensation. HCO₃⁻ 29 (↑) → Kidneys retain bicarbonate to compensate. Diagnosis: Chronic hypercapnia from morbid obesity (Pickwickian / Obesity Hypoventilation Syndrome).'
+  },
+  {
+    n:3,
+    hist:'A 24-year-old female reports sudden-onset breathlessness after a long-haul flight.',
+    exam:'Anxious and distressed with elevated RR; unremarkable chest examination and X-ray.',
+    abg:[
+      {p:'pH',v:'7.51',ref:'7.35–7.45',hi:true,lo:false},
+      {p:'PCO₂',v:'29.3 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'77.0 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'25.0 mmol/L',ref:'22–28',hi:false,lo:false},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Respiratory Acidosis — Fully Compensated','Metabolic Acidosis — Uncompensated'],
+    ans:0,
+    diag:'Respiratory Alkalosis — Uncompensated',
+    interp:'pH 7.51 → Alkalosis. PCO₂ 29.3 → Respiratory cause (hyperventilation). HCO₃⁻ normal → Uncompensated. A–a gradient significantly elevated at 38 mmHg indicating V/Q mismatch. Post long-haul flight → high suspicion for pulmonary embolism.'
+  },
+  {
+    n:4,
+    hist:'A 78-year-old man found unresponsive after receiving multiple doses of morphine post-surgery.',
+    exam:'Shallow respirations (5 breaths/min) and pinpoint pupils.',
+    abg:[
+      {p:'pH',v:'7.18',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'65.4 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'62 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'87 mmHg',ref:'>80',hi:false,lo:false},
+      {p:'Bicarbonate',v:'22.4 mmol/L',ref:'22–28',hi:false,lo:false},
+    ],
+    opts:['Metabolic Acidosis — Uncompensated','Respiratory Acidosis — Fully Compensated','Respiratory Acidosis — Uncompensated','Respiratory Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Respiratory Acidosis — Uncompensated',
+    interp:'pH 7.18 → Severe acidosis. PCO₂ 62 → CO₂ retention from CNS respiratory depression. HCO₃⁻ normal (22.4) → No renal compensation (acute onset). Pinpoint pupils + morphine history → Opioid toxicity. Treatment: Naloxone.'
+  },
+  {
+    n:6,
+    hist:'A COPD patient remains symptomatic on 28% oxygen and now appears exhausted and confused.',
+    exam:'Pulse 120, RR 16, SaO₂ (on 28% O₂) 83%.',
+    abg:[
+      {p:'pH',v:'7.29',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'51.4 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'52 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'48 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'24 mmol/L',ref:'22–28',hi:false,lo:false},
+    ],
+    opts:['Respiratory Acidosis — Fully Compensated','Metabolic Acidosis — Uncompensated','Respiratory Acidosis — Uncompensated','Respiratory Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Respiratory Acidosis — Uncompensated',
+    interp:'pH 7.29 → Acidosis. PCO₂ 52 → CO₂ retention (hypoventilation). HCO₃⁻ 24 = normal → no renal compensation → Acute (uncompensated). Severely low PO₂ (48 mmHg). Patient exhausted and confused — consider NIV urgently.'
+  },
+  {
+    n:8,
+    hist:'A 77-year-old woman develops breathing difficulties 24 hours after a large vomit.',
+    exam:'Agitated and pyrexial; dullness and crackles at lung bases. SaO₂ (on 60% O₂) 92%.',
+    abg:[
+      {p:'pH',v:'7.41',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'PCO₂',v:'33.2 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'65.0 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'21.2 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Base Excess',v:'−2.8 mmol/L',ref:'−2 to +2',hi:false,lo:true},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Mixed Respiratory Alkalosis + Metabolic Acidosis','Metabolic Acidosis — Fully Compensated'],
+    ans:2,
+    diag:'Mixed Respiratory Alkalosis + Metabolic Acidosis',
+    interp:'pH 7.41 → Normal (two processes balancing). PCO₂ 33.2 → mild respiratory alkalosis. HCO₃⁻ 21.2 → mild metabolic acidosis. Both processes co-existing. Post-vomiting with lung signs → Aspiration pneumonia. Needs antibiotics and airway protection.'
+  },
+  {
+    n:9,
+    hist:'A 68-year-old man with COPD presents with increased breathlessness at rest.',
+    exam:'Using accessory muscles, hyperinflated chest, SaO₂ (room air) 78%.',
+    abg:[
+      {p:'pH',v:'7.36',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'H⁺',v:'43.2 nmol/L',ref:'35–45',hi:false,lo:false},
+      {p:'PCO₂',v:'54.1 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'40 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'30.6 mmol/L',ref:'22–28',hi:true,lo:false},
+    ],
+    opts:['Respiratory Acidosis — Uncompensated','Respiratory Acidosis — Fully Compensated','Metabolic Alkalosis — Uncompensated','Metabolic Acidosis — Uncompensated'],
+    ans:1,
+    diag:'Respiratory Acidosis — Fully Compensated',
+    interp:'PCO₂ 54.1 → CO₂ retention. pH 7.36 → normalised. HCO₃⁻ 30.6 → renal compensation (↑ bicarbonate retention). Pattern: chronic hypercapnia with full renal compensation. Severely low PO₂ (40 mmHg) needs controlled O₂.'
+  },
+  {
+    n:10,
+    hist:'The patient from Case 9 deteriorates after 1 hour of 60% oxygen therapy.',
+    exam:'Drowsy and barely rousable; RR has fallen to 14 breaths/min.',
+    abg:[
+      {p:'pH',v:'7.29',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'50.8 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'65.3 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'84.0 mmHg',ref:'>80',hi:false,lo:false},
+      {p:'Bicarbonate',v:'30.3 mmol/L',ref:'22–28',hi:true,lo:false},
+    ],
+    opts:['Metabolic Alkalosis — Uncompensated','Respiratory Acidosis — Fully Compensated','Respiratory Acidosis — Partially Compensated','Metabolic Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Respiratory Acidosis — Partially Compensated',
+    interp:'PCO₂ ↑ to 65.3 (was 54.1) → CO₂ retention worsening. pH 7.29 → now acidotic (was compensated). Cause: excessive O₂ removed hypoxic drive in COPD patient. HCO₃⁻ still elevated from chronic compensation. Reduce O₂ to 24–28%; consider NIV.'
+  },
+  {
+    n:12,
+    hist:'A 23-year-old woman develops chest clutching and tingling after becoming upset.',
+    exam:'Tachypnoeic (RR 36); SpO₂ 100%.',
+    abg:[
+      {p:'pH',v:'7.53',ref:'7.35–7.45',hi:true,lo:false},
+      {p:'PCO₂',v:'24 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'108 mmHg',ref:'>80',hi:true,lo:false},
+      {p:'Ionised Ca²⁺',v:'0.9 mmol/L',ref:'1.0–1.25',hi:false,lo:true},
+    ],
+    opts:['Metabolic Alkalosis — Uncompensated','Respiratory Acidosis — Fully Compensated','Respiratory Alkalosis — Uncompensated','Respiratory Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Respiratory Alkalosis — Uncompensated',
+    interp:'pH 7.53 → Alkalosis. PCO₂ 24 → Respiratory cause (hyperventilation blowing off CO₂). Low ionised Ca²⁺ → alkalosis causes protein binding of Ca²⁺ → tingling/tetany. SpO₂ 100% + high PO₂ → no hypoxic cause. Treatment: reassurance and controlled breathing.'
+  },
+  {
+    n:13,
+    hist:'A 40-year-old man trapped in a smoke-filled room for 20 minutes.',
+    exam:'Confused and has vomited; SaO₂ is 99% on 15L O₂. CO assay: 40%.',
+    abg:[
+      {p:'pH',v:'7.36',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'PCO₂',v:'34 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'353 mmHg',ref:'>80',hi:true,lo:false},
+      {p:'Bicarbonate',v:'18 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Base Excess',v:'−5.5 mmol/L',ref:'−2 to +2',hi:false,lo:true},
+      {p:'CO Assay',v:'40%',ref:'<3%',hi:true,lo:false},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Acidosis — Uncompensated','Metabolic Acidosis — Fully Compensated','Respiratory Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Fully Compensated',
+    interp:'HCO₃⁻ 18 (↓) + BE −5.5 → primary metabolic acidosis. pH 7.36 → normalised by hyperventilation (PCO₂ 34). SaO₂ falsely normal — CO binds haemoglobin with same spectrophotometry as O₂. CO assay 40% confirms diagnosis. Treatment: 100% O₂ (reduces CO half-life) ± hyperbaric O₂.'
+  },
+  {
+    n:14,
+    hist:'A 68-year-old man presents with severe nocturnal breathlessness and ankle swelling.',
+    exam:'Severe distress, elevated JVP, bilateral crackles. RR 40, SaO₂ (on 15L O₂) 91%. Lactate 4.9 mmol/L.',
+    abg:[
+      {p:'pH',v:'7.21',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'63 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'46 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'70 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'17.2 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Lactate',v:'4.9 mmol/L',ref:'0.4–1.5',hi:true,lo:false},
+    ],
+    opts:['Metabolic Alkalosis — Uncompensated','Respiratory Alkalosis — Uncompensated','Mixed Respiratory Acidosis + Metabolic Acidosis','Respiratory Acidosis — Fully Compensated'],
+    ans:2,
+    diag:'Mixed Respiratory Acidosis + Metabolic Acidosis',
+    interp:'pH 7.21 → Severe acidosis. PCO₂ 46 → respiratory acidosis component (pulmonary oedema impairs gas exchange). HCO₃⁻ 17.2 → metabolic acidosis (lactic acidosis, lactate 4.9). Both processes simultaneously. Elevated JVP + bilateral crackles → acute heart failure with pulmonary oedema. Urgent treatment: diuretics, CPAP/NIV.'
+  },
+  {
+    n:16,
+    hist:'A 79-year-old woman with a history of rectal bleeding appears severely short of breath.',
+    exam:'SaO₂ on room air 100%, RR 24, BP 100/80. Hb 6.8 g/dL.',
+    abg:[
+      {p:'pH',v:'7.49',ref:'7.35–7.45',hi:true,lo:false},
+      {p:'PCO₂',v:'25 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'89 mmHg',ref:'>80',hi:false,lo:false},
+      {p:'Haemoglobin',v:'6.8 g/dL',ref:'11.5–16',hi:false,lo:true},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Metabolic Acidosis — Partially Compensated','Respiratory Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Respiratory Alkalosis — Uncompensated',
+    interp:'pH 7.49 → Alkalosis. PCO₂ 25 → Respiratory cause (hyperventilation). HCO₃⁻ not shown but normal expected → Uncompensated. Despite normal O₂ and SpO₂, tissue hypoxia from Hb 6.8 (↓) triggers compensatory hyperventilation. Treatment: blood transfusion.'
+  },
+  {
+    n:17,
+    hist:'A 78-year-old woman with sudden, severe colicky abdominal pain. Clinical condition deteriorates significantly.',
+    exam:'Moved to resuscitation area. Lactate 3.2 mmol/L.',
+    abg:[
+      {p:'pH',v:'7.28',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'52.5 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'33 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'PO₂',v:'215 mmHg',ref:'>80',hi:true,lo:false},
+      {p:'Bicarbonate',v:'16.2 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Lactate',v:'3.2 mmol/L',ref:'0.4–1.5',hi:true,lo:false},
+    ],
+    opts:['Respiratory Acidosis — Uncompensated','Respiratory Alkalosis — Fully Compensated','Metabolic Acidosis — Partially Compensated','Metabolic Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Partially Compensated',
+    interp:'HCO₃⁻ 16.2 → primary metabolic acidosis. PCO₂ 33 → lungs compensating (hyperventilation). pH 7.28 → still acidotic → partial compensation only. Lactate 3.2 → lactic acidosis from bowel ischaemia. Elderly woman with colicky pain + lactic acidosis → mesenteric ischaemia. Surgical emergency.'
+  },
+  {
+    n:18,
+    hist:'A 35-year-old woman with Type 1 diabetes omitted insulin during a vomiting illness.',
+    exam:'Drowsy, dry membranes, acetone breath, and Kussmaul respirations. Glucose > 25 mmol/L.',
+    abg:[
+      {p:'pH',v:'7.05',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'88.9 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'11 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'Bicarbonate',v:'6.0 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Glucose',v:'35 mmol/L',ref:'3.5–5.5',hi:true,lo:false},
+    ],
+    opts:['Respiratory Acidosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Metabolic Acidosis — Partially Compensated','Respiratory Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Partially Compensated',
+    interp:'pH 7.05 → Severe acidosis. HCO₃⁻ 6 → massive bicarbonate loss. PCO₂ 11 → extreme hyperventilation compensating (Kussmaul breathing). Anion Gap = 43.6 (very high). Glucose 35 → hyperglycaemia. Acetone breath + T1DM + insulin omission → DKA. Treatment: IV insulin + fluids + electrolytes.'
+  },
+  {
+    n:19,
+    hist:'A 37-year-old man found unconscious near a bottle of methanol.',
+    exam:'GCS score of 9.',
+    abg:[
+      {p:'pH',v:'7.20',ref:'7.35–7.45',hi:false,lo:true},
+      {p:'H⁺',v:'63.3 nmol/L',ref:'35–45',hi:true,lo:false},
+      {p:'PCO₂',v:'25 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'Bicarbonate',v:'9.5 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Base Excess',v:'−16.2 mmol/L',ref:'−2 to +2',hi:false,lo:true},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Alkalosis — Fully Compensated','Metabolic Acidosis — Partially Compensated','Respiratory Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Partially Compensated',
+    interp:'pH 7.20 → Severe acidosis. HCO₃⁻ 9.5 + BE −16.2 → massive metabolic acidosis. PCO₂ 25 → respiratory compensation (partial). Anion Gap = 32 (very high) from formic acid. History: found near methanol. Treatment: ethanol/fomepizole (inhibit alcohol dehydrogenase), dialysis.'
+  },
+  {
+    n:21,
+    hist:'An 18-year-old woman took a large overdose; reports nausea and tinnitus.',
+    exam:'Mildly confused; respirations increased in rate and depth (RR 26).',
+    abg:[
+      {p:'pH',v:'7.41',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'PCO₂',v:'22.6 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'Bicarbonate',v:'17.6 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Base Excess',v:'−8.3 mmol/L',ref:'−2 to +2',hi:false,lo:true},
+    ],
+    opts:['Respiratory Alkalosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Metabolic Acidosis — Fully Compensated','Respiratory Acidosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Fully Compensated',
+    interp:'pH 7.41 → Normal (two processes balancing). HCO₃⁻ 17.6 + BE −8.3 → metabolic acidosis. PCO₂ 22.6 → concomitant respiratory alkalosis (salicylates directly stimulate respiratory centre). Anion Gap = 27 (high). Tinnitus + overdose → aspirin poisoning. Treatment: IV fluids, urinary alkalinisation, dialysis if severe.'
+  },
+  {
+    n:22,
+    hist:'A 64-year-old woman becomes unwell 48 hours after an invasive urology procedure.',
+    exam:'Pyrexial (39.8°C), tachycardia (122), hypotension (100/65). CRP 267 mg/dL. Lactate 5.1 mmol/L.',
+    abg:[
+      {p:'pH',v:'7.36',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'H⁺',v:'43.5 nmol/L',ref:'35–45',hi:false,lo:false},
+      {p:'PCO₂',v:'31.5 mmHg',ref:'35–45',hi:false,lo:true},
+      {p:'Bicarbonate',v:'17.3 mmol/L',ref:'22–28',hi:false,lo:true},
+      {p:'Lactate',v:'5.1 mmol/L',ref:'0.4–1.5',hi:true,lo:false},
+    ],
+    opts:['Respiratory Acidosis — Uncompensated','Metabolic Alkalosis — Uncompensated','Metabolic Acidosis — Fully Compensated','Respiratory Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Acidosis — Fully Compensated',
+    interp:'HCO₃⁻ 17.3 → metabolic acidosis. PCO₂ 31.5 → respiratory compensation. pH 7.36 → normalised. Lactate 5.1 → severe lactic acidosis from tissue hypoperfusion. Pyrexia + tachycardia + hypotension + post-procedure → urosepsis. Treatment: antibiotics, IV fluids, source control.'
+  },
+  {
+    n:26,
+    hist:'A 35-year-old woman develops a severe vomiting illness following surgery.',
+    exam:'Dehydrated with reduced skin turgor and dry mucous membranes.',
+    abg:[
+      {p:'pH',v:'7.44',ref:'7.35–7.45',hi:false,lo:false},
+      {p:'H⁺',v:'36 nmol/L',ref:'35–45',hi:false,lo:false},
+      {p:'PCO₂',v:'48 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'Bicarbonate',v:'32 mmol/L',ref:'22–28',hi:true,lo:false},
+      {p:'Potassium',v:'3.0 mmol/L',ref:'3.5–5',hi:false,lo:true},
+      {p:'Chloride',v:'91 mmol/L',ref:'95–105',hi:false,lo:true},
+    ],
+    opts:['Metabolic Alkalosis — Uncompensated','Respiratory Acidosis — Uncompensated','Metabolic Alkalosis — Fully Compensated','Respiratory Alkalosis — Uncompensated'],
+    ans:2,
+    diag:'Metabolic Alkalosis — Fully Compensated',
+    interp:'HCO₃⁻ 32 → primary metabolic alkalosis (HCl lost in vomit). PCO₂ 48 → respiratory compensation (hypoventilation retains CO₂). pH 7.44 → normalised. Hypokalaemia (3.0) and hypochloraemia (91) → typical of vomiting-induced alkalosis. Treatment: IV saline + KCl.'
+  },
+  {
+    n:28,
+    hist:'A 69-year-old woman with COPD and heart failure receiving aggressive IV diuretics.',
+    exam:'Elevated JVP and extensive peripheral oedema with ascites.',
+    abg:[
+      {p:'pH',v:'7.49',ref:'7.35–7.45',hi:true,lo:false},
+      {p:'H⁺',v:'32.2 nmol/L',ref:'35–45',hi:false,lo:true},
+      {p:'PCO₂',v:'51.8 mmHg',ref:'35–45',hi:true,lo:false},
+      {p:'PO₂',v:'57 mmHg',ref:'>80',hi:false,lo:true},
+      {p:'Bicarbonate',v:'38 mmol/L',ref:'22–28',hi:true,lo:false},
+      {p:'Potassium',v:'3.0 mmol/L',ref:'3.5–5',hi:false,lo:true},
+    ],
+    opts:['Respiratory Acidosis — Uncompensated','Metabolic Acidosis — Uncompensated','Mixed Metabolic Alkalosis + Respiratory Acidosis','Respiratory Alkalosis — Fully Compensated'],
+    ans:2,
+    diag:'Mixed Metabolic Alkalosis + Respiratory Acidosis',
+    interp:'HCO₃⁻ 38 → primary metabolic alkalosis from diuretics (H⁺ loss). PCO₂ 51.8 → primary respiratory acidosis from COPD. pH 7.49 → mild overall alkalaemia (metabolic component dominant). Hypokalaemia (3.0) → diuretic effect. Two simultaneous primary disorders — treat both: reduce diuretics, replace K⁺, manage COPD.'
+  },
+];
+
+var caseAnswered={};
+var caseScore={correct:0,total:ABGCASES.length};
+
+function buildABGCases(){
+  var wrap=document.getElementById('abg-cases-list');
+  if(!wrap)return;
+
+  // Color themes by disorder type
+  function getTheme(diag){
+    var d=(diag||'').toLowerCase();
+    if(d.indexOf('respiratory acid')>=0){
+      return {
+        hdrBg:'linear-gradient(135deg,#b91c1c,#991b1b)',
+        border:'#ef4444',glow:'rgba(239,68,68,.2)',
+        accentTxt:'#fca5a5',icon:'&#128168;&#8595;',
+        tagBg:'rgba(239,68,68,.15)',tagColor:'#fca5a5',tagBorder:'rgba(239,68,68,.3)',
+        rowBg:'linear-gradient(135deg,rgba(127,29,29,.35),rgba(30,27,75,.8))'
+      };
+    } else if(d.indexOf('respiratory alk')>=0){
+      return {
+        hdrBg:'linear-gradient(135deg,#1d4ed8,#1e40af)',
+        border:'#60a5fa',glow:'rgba(96,165,250,.2)',
+        accentTxt:'#93c5fd',icon:'&#128168;&#8593;',
+        tagBg:'rgba(96,165,250,.15)',tagColor:'#93c5fd',tagBorder:'rgba(96,165,250,.3)',
+        rowBg:'linear-gradient(135deg,rgba(30,58,138,.35),rgba(15,23,42,.8))'
+      };
+    } else if(d.indexOf('metabolic acid')>=0){
+      return {
+        hdrBg:'linear-gradient(135deg,#b45309,#92400e)',
+        border:'#f59e0b',glow:'rgba(245,158,11,.2)',
+        accentTxt:'#fcd34d',icon:'&#128200;&#8595;',
+        tagBg:'rgba(245,158,11,.15)',tagColor:'#fcd34d',tagBorder:'rgba(245,158,11,.3)',
+        rowBg:'linear-gradient(135deg,rgba(120,53,15,.35),rgba(30,27,75,.8))'
+      };
+    } else if(d.indexOf('metabolic alk')>=0){
+      return {
+        hdrBg:'linear-gradient(135deg,#7c3aed,#6d28d9)',
+        border:'#a78bfa',glow:'rgba(167,139,250,.2)',
+        accentTxt:'#c4b5fd',icon:'&#128200;&#8593;',
+        tagBg:'rgba(167,139,250,.15)',tagColor:'#c4b5fd',tagBorder:'rgba(167,139,250,.3)',
+        rowBg:'linear-gradient(135deg,rgba(109,40,217,.25),rgba(15,23,42,.8))'
+      };
+    } else {
+      // Mixed
+      return {
+        hdrBg:'linear-gradient(135deg,#065f46,#047857)',
+        border:'#34d399',glow:'rgba(52,211,153,.2)',
+        accentTxt:'#6ee7b7',icon:'&#9889;',
+        tagBg:'rgba(52,211,153,.15)',tagColor:'#6ee7b7',tagBorder:'rgba(52,211,153,.3)',
+        rowBg:'linear-gradient(135deg,rgba(6,95,70,.3),rgba(15,23,42,.8))'
+      };
+    }
+  }
+
+  // ABG parameter icons
+  var paramIcons={'pH':'&#9881;','H\u207a':'&#9889;','PCO\u2082':'&#128168;',
+    'HCO\u2083':'&#128200;','PO\u2082':'&#128165;','Bicarbonate':'&#128200;',
+    'Lactate':'&#128151;','Base Excess':'&#177;','CO Assay':'&#128293;',
+    'Glucose':'&#127852;','Haemoglobin':'&#129656;','Potassium':'&#9889;',
+    'Chloride':'&#128081;','Ionised Ca\u00b2\u207a':'&#129504;'};
+
+  var out='';
+  for(var i=0;i<ABGCASES.length;i++){
+    var c=ABGCASES[i];
+    var t=getTheme(c.diag);
+
+    // ABG table rows  
+    var trows='';
+    for(var j=0;j<c.abg.length;j++){
+      var row=c.abg[j];
+      var icon=paramIcons[row.p]||'&#128300;';
+      var valStyle=row.hi
+        ? 'background:#fee2e2;color:#991b1b;font-weight:800;padding:.25rem .55rem;border-radius:5px;font-family:monospace'
+        : row.lo
+          ? 'background:#dbeafe;color:#1e40af;font-weight:800;padding:.25rem .55rem;border-radius:5px;font-family:monospace'
+          : 'background:#dcfce7;color:#166534;font-weight:800;padding:.25rem .55rem;border-radius:5px;font-family:monospace';
+      var arrowHi=row.hi?' &#8593;':row.lo?' &#8595;':'';
+      trows+='<tr style="border-bottom:1px solid rgba(255,255,255,.06)">'+
+        '<td style="padding:.55rem .8rem;color:#c8d0f0;font-size:.84rem;display:flex;align-items:center;gap:.4rem">'+icon+' '+row.p+'</td>'+
+        '<td style="padding:.55rem .8rem"><span style="'+valStyle+'">'+row.v+arrowHi+'</span></td>'+
+        '<td style="padding:.55rem .8rem;color:#8895c0;font-size:.75rem;font-family:monospace">'+row.ref+'</td>'+
+        '</tr>';
+    }
+
+    // Options
+    var optsHtml='';
+    var letters=['A','B','C','D'];
+    for(var k=0;k<c.opts.length;k++){
+      optsHtml+='<button class="case-opt" data-ci="'+i+'" data-oi="'+k+'" data-ans="'+c.ans+'" onclick="answerCase(this,'+i+','+k+','+c.ans+')">'+
+        '<span style="display:inline-block;min-width:1.4rem;font-weight:800;color:'+t.accentTxt+'">'+letters[k]+'.</span> '+c.opts[k]+
+        '</button>';
+    }
+
+    out+='<div id="cb-'+i+'" style="background:'+t.rowBg+';border:2px solid '+t.border+';border-radius:18px;overflow:hidden;box-shadow:0 6px 32px '+t.glow+';margin-bottom:2rem;transition:box-shadow .25s" onmouseover="this.style.boxShadow=\'0 8px 40px rgba(255,255,255,.12)\'" onmouseout="this.style.boxShadow=\'0 6px 32px '+t.glow+'\'">';
+
+    // Header
+    out+='<div style="background:'+t.hdrBg+';padding:.9rem 1.3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">';
+    out+='<div style="display:flex;align-items:center;gap:.7rem">';
+    out+='<span style="font-size:1.5rem;line-height:1">'+t.icon+'</span>';
+    out+='<div><div style="font-family:monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:.15rem">Case '+c.n+'</div>';
+    out+='<div style="font-weight:800;color:#fff;font-size:.95rem;line-height:1.2">'+c.hist.substring(0,72)+(c.hist.length>72?'&hellip;':'')+'</div></div></div>';
+    out+='<div id="diag-badge-'+i+'" style="font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .75rem;border-radius:20px;background:'+t.tagBg+';color:'+t.tagColor+';border:1px solid '+t.tagBorder+'">&#10067; Awaiting answer</div>';
+    out+='</div>';
+
+    // Body
+    out+='<div style="padding:1.2rem 1.3rem">';
+
+    // History + exam
+    out+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">';
+    out+='<div style="background:rgba(255,255,255,.05);border-radius:10px;padding:.8rem 1rem;border-left:3px solid '+t.border+'">';
+    out+='<div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:'+t.accentTxt+';margin-bottom:.35rem">&#128203; Clinical History</div>';
+    out+='<div style="font-size:.87rem;color:#dde0f5;line-height:1.55">'+c.hist+'</div></div>';
+    out+='<div style="background:rgba(255,255,255,.05);border-radius:10px;padding:.8rem 1rem;border-left:3px solid rgba(255,255,255,.2)">';
+    out+='<div style="font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b8c0e0;margin-bottom:.35rem">&#129717; Examination</div>';
+    out+='<div style="font-size:.87rem;color:#dde0f5;line-height:1.55">'+c.exam+'</div></div>';
+    out+='</div>';
+
+    // ABG Table
+    out+='<div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);margin-bottom:1rem">';
+    out+='<table style="width:100%;border-collapse:collapse">';
+    out+='<thead><tr style="background:rgba(255,255,255,.1)">';
+    out+='<th style="padding:.55rem .8rem;text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:'+t.accentTxt+'">&#128300; Parameter</th>';
+    out+='<th style="padding:.55rem .8rem;text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:'+t.accentTxt+'">Result</th>';
+    out+='<th style="padding:.55rem .8rem;text-align:left;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:'+t.accentTxt+'">Reference</th>';
+    out+='</tr></thead><tbody>'+trows+'</tbody></table></div>';
+
+    // Question
+    out+='<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.85rem 1rem;margin-bottom:.75rem">';
+    out+='<div style="font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:'+t.accentTxt+';margin-bottom:.7rem">&#10067; What is the ABG diagnosis?</div>';
+    out+='<div class="case-opts" id="opts-'+i+'" style="display:flex;flex-direction:column;gap:.42rem">'+optsHtml+'</div>';
+    out+='</div>';
+
+    // Feedback
+    out+='<div class="case-feedback" id="cfb-'+i+'"></div>';
+    out+='<button class="reveal-btn" onclick="revealInterp('+i+')" id="reveal-'+i+'" style="display:none;margin-top:.3rem">&#128270; Show Full Interpretation</button>';
+    out+='<div class="full-interp" id="interp-'+i+'"><strong style="color:'+t.accentTxt+'">&#128203; Full Interpretation:</strong><br><br><span style="color:#dde0f5;line-height:1.65">'+c.interp+'</span></div>';
+
+    out+='</div>'; // body
+    out+='</div>'; // case block
+  }
+  wrap.innerHTML=out;
+  updateScore();
+}
+
+function answerCase(btn,ci,oi,ans){
+  if(caseAnswered[ci])return;
+  caseAnswered[ci]=true;
+  var c=ABGCASES[ci];
+  var opts=document.querySelectorAll('#opts-'+ci+' .case-opt');
+  var isRight=(oi===ans);
+  opts.forEach(function(b,j){
+    b.disabled=true;
+    if(j===ans)b.classList.add('correct');
+    else if(j===oi&&!isRight)b.classList.add('wrong');
+  });
+  var fb=document.getElementById('cfb-'+ci);
+  var badge=document.getElementById('diag-badge-'+ci);
+  if(isRight){
+    caseScore.correct++;
+    fb.innerHTML='<strong style="color:#6ee7b7">&#127919; Correct!</strong> <span style="color:#dde0f5">'+c.diag+'</span>';
+    fb.className='case-feedback show ok-fb';
+    badge.innerHTML='&#10003; '+c.diag;
+    badge.style.background='rgba(52,211,153,.2)';badge.style.color='#6ee7b7';badge.style.borderColor='rgba(52,211,153,.4)';
+  } else {
+    fb.innerHTML='<strong style="color:#fca5a5">&#10060; Incorrect.</strong> <span style="color:#dde0f5">Correct: <em>'+c.opts[ans]+'</em></span>';
+    fb.className='case-feedback show no-fb';
+    badge.innerHTML='&#10007; '+c.diag;
+    badge.style.background='rgba(239,68,68,.18)';badge.style.color='#fca5a5';badge.style.borderColor='rgba(239,68,68,.35)';
+  }
+  document.getElementById('reveal-'+ci).style.display='inline-block';
+  updateScore();
+}
+
+function revealInterp(ci){
+  var el=document.getElementById('interp-'+ci);
+  var btn=document.getElementById('reveal-'+ci);
+  if(el.classList.contains('show')){el.classList.remove('show');btn.textContent='&#128270; Show Full Interpretation';}
+  else{el.classList.add('show');btn.textContent='&#9650; Hide Interpretation';}
+}
+
+function updateScore(){
+  var total=Object.keys(caseAnswered).length;
+  var pct=ABGCASES.length>0?Math.round(caseScore.correct/ABGCASES.length*100):0;
+  var el=document.getElementById('cases-score-val');
+  var prog=document.getElementById('cases-score-prog');
+  var ans=document.getElementById('cases-answered');
+  if(el)el.textContent=caseScore.correct+'/'+ABGCASES.length;
+  if(prog)prog.style.width=pct+'%';
+  if(ans)ans.textContent=total+' of '+ABGCASES.length+' answered';
+}
+
+function togglePCA(n,btn){
+  var el=document.getElementById('pc-ans-'+n);
+  if(!el)return;
+  if(el.style.display==='none'||!el.style.display){el.style.display='block';btn.textContent='Hide Answer';}
+  else{el.style.display='none';btn.textContent='Show Answer';}
+}
+
+buildABGCases();
+buildPCases();
+
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('start-btn').addEventListener('click',startGame);
+  document.getElementById('play-again-btn').addEventListener('click',restartGame);
+  document.getElementById('G00').addEventListener('click',function(){pickCell('ph',0);});
+  document.getElementById('G01').addEventListener('click',function(){pickCell('ph',1);});
+  document.getElementById('G01b').addEventListener('click',function(){pickCell('ph',3);});
+  document.getElementById('G02').addEventListener('click',function(){pickCell('ph',2);});
+  document.getElementById('G10').addEventListener('click',function(){pickCell('co2',0);});
+  document.getElementById('G11').addEventListener('click',function(){pickCell('co2',1);});
+  document.getElementById('G12').addEventListener('click',function(){pickCell('co2',2);});
+  document.getElementById('G20').addEventListener('click',function(){pickCell('hco3',0);});
+  document.getElementById('G21').addEventListener('click',function(){pickCell('hco3',1);});
+  document.getElementById('G22').addEventListener('click',function(){pickCell('hco3',2);});
+  document.getElementById('db-ra').addEventListener('click',function(){setDis('Respiratory Acidosis',this);});
+  document.getElementById('db-ralk').addEventListener('click',function(){setDis('Respiratory Alkalosis',this);});
+  document.getElementById('db-ma').addEventListener('click',function(){setDis('Metabolic Acidosis',this);});
+  document.getElementById('db-malk').addEventListener('click',function(){setDis('Metabolic Alkalosis',this);});
+  document.getElementById('db-unc').addEventListener('click',function(){setComp('Uncompensated',this);});
+  document.getElementById('db-part').addEventListener('click',function(){setComp('Partially Compensated',this);});
+  document.getElementById('db-full').addEventListener('click',function(){setComp('Fully Compensated',this);});
+  document.getElementById('g-sub').addEventListener('click',function(){doSubmit(false);});
+  document.getElementById('g-nxt').addEventListener('click',nextCase);
+});
+</script>
+</body>
+</html>
